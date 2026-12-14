@@ -4,38 +4,38 @@
   <img alt="BPMN Nova" src="assets/bpmn-nova-logo-light.svg" height="44">
 </picture>
 
-**简体中文（默认）** · [English](README.en.md)
+**English** · [简体中文](README.zh-CN.md)
 
-面向现代 Web 应用的 BPMN 2.0 流程设计、审批树（FlowTree）、只读展示与审批轨迹组件库。独立 DOM / SVG 渲染（零 `bpmn-js` 依赖），支持 Flowable / Activiti XML Profile，以及 Vanilla JavaScript、React 18+ 和 Vue 3.3+ 接入。
+BPMN 2.0 process design, structured approval-tree (FlowTree), read-only viewing, and approval-trace components for modern web applications. Built with an independent DOM / SVG renderer (zero `bpmn-js` dependency), with Flowable / Activiti XML profiles and Vanilla JavaScript, React 18+, and Vue 3.3+ integrations.
 
-[官网与文档](https://bpmn-nova.aidevlib.com) · [快速开始](https://bpmn-nova.aidevlib.com/guide/getting-started) · [BPMN Playground](https://bpmn-nova.aidevlib.com/playground/) · [审批树 Playground](https://bpmn-nova.aidevlib.com/playground/flow-tree/) · [更新日志](https://bpmn-nova.aidevlib.com/changelog)
+[Website & Docs](https://bpmn-nova.aidevlib.com) · [Getting Started](https://bpmn-nova.aidevlib.com/guide/getting-started) · [BPMN Playground](https://bpmn-nova.aidevlib.com/playground/) · [FlowTree Playground](https://bpmn-nova.aidevlib.com/playground/flow-tree/) · [Changelog](https://bpmn-nova.aidevlib.com/changelog)
 
-![BPMN Nova 流程设计器与属性面板](assets/bpmn-nova-designer.jpg)
+![BPMN Nova process designer and properties panel](assets/bpmn-nova-designer.jpg)
 
-- **流程设计**：Palette、自由画布、属性面板、内置「发起人 / Starter」节点、XML 导入导出（支持 `pureTopology` 纯净拓扑导出）、Undo / Redo 与自动布局。
-- **审批树设计（FlowTree）**：钉钉 / 飞书风结构化审批流组件（`FlowTreeStudio` / `@aidevlib/bpmn-nova-studio/flow-tree`），支持可视化条件规则与字段权限矩阵并直接编译为 Flowable / Activiti BPMN 2.0 XML。
-- **流程展示与审批轨迹**：只读 BPMN、实际审批路径、移动时间线和完整 BPMN 运行态叠加。
-- **嵌入与扩展**：宿主布局、业务属性、节点内容、明暗主题、多语言（`zh-CN` / `en-US`）及纯 SVG 导出。
+- **Design**: palette, canvas, properties panel, built-in Starter task preset, XML import/export (including `pureTopology` export), undo/redo, and automatic layout.
+- **Approval Tree (FlowTree)**: DingTalk/Feishu-style structured approval workflow designer (`FlowTreeStudio` / `@aidevlib/bpmn-nova-studio/flow-tree`) that compiles directly to Flowable / Activiti BPMN 2.0 XML.
+- **View & Runtime Traces**: read-only BPMN, effective approval paths, mobile timelines, and full BPMN runtime overlays.
+- **Embed and extend**: host layouts, business properties, node content, light/dark themes, i18n (`zh-CN` / `en-US`), and pure SVG export.
 
-当前版本为 **`0.1.0`**。组件负责建模、展示和交互；流程执行、审批提交及权限由宿主业务系统负责。完整能力与边界见[项目介绍](https://bpmn-nova.aidevlib.com/guide/overview)。
+The current version is **`0.1.0`**. BPMN Nova handles modeling, visualization, and interaction; the host application owns execution, approval submissions, and permissions. See the [project overview](https://bpmn-nova.aidevlib.com/guide/overview) for capabilities and boundaries.
 
-## 安装
+## Installation
 
-按宿主技术栈只选择一个公开包：
+Select one public package for your application's framework:
 
-| 技术栈 | 安装命令 | 包说明与接入指南 |
+| Framework | Install | README & Guide |
 | --- | --- | --- |
-| JavaScript / TypeScript | `npm install @aidevlib/bpmn-nova-studio` | [包说明](packages/studio/README.md) · [官网指南](https://bpmn-nova.aidevlib.com/guide/studio) |
-| React 18+ | `npm install @aidevlib/bpmn-nova-react` | [包说明](packages/react/README.md) · [官网指南](https://bpmn-nova.aidevlib.com/guide/react) |
-| Vue 3.3+ | `npm install @aidevlib/bpmn-nova-vue` | [包说明](packages/vue/README.md) · [官网指南](https://bpmn-nova.aidevlib.com/guide/vue) |
+| JavaScript / TypeScript | `npm install @aidevlib/bpmn-nova-studio` | [Package](packages/studio/README.md) · [Guide](https://bpmn-nova.aidevlib.com/guide/studio) |
+| React 18+ | `npm install @aidevlib/bpmn-nova-react` | [Package](packages/react/README.md) · [Guide](https://bpmn-nova.aidevlib.com/guide/react) |
+| Vue 3.3+ | `npm install @aidevlib/bpmn-nova-vue` | [Package](packages/vue/README.md) · [Guide](https://bpmn-nova.aidevlib.com/guide/vue) |
 
-所有包提供 ESM 与 TypeScript 声明。React / Vue 会自动依赖匹配版本的 Studio；公共类型也从所选框架包导入，无需额外安装内部包。
+All packages provide ESM and TypeScript declarations. React / Vue automatically depend on the matching Studio version. Import shared types from your chosen framework package without adding internal packages.
 
-Studio 还提供以下子路径：`/designer`、`/viewer`、`/runtime`、`/theme`、`/export-svg`、`/flowable`、`/activiti`、`/flow-tree` 与 `/styles.css`。
+Studio also exposes subpaths: `/designer`, `/viewer`, `/runtime`, `/theme`, `/export-svg`, `/flowable`, `/activiti`, `/flow-tree`, and `/styles.css`.
 
-## 最小用法
+## Minimal usage
 
-下面是浏览器端 JavaScript 示例。先提供具有明确高度的容器，再挂载组件；CSS 必须由宿主显式导入。
+For a browser JavaScript integration, provide a container with an explicit height and import the package stylesheet before mounting the component:
 
 ```html
 <div id="studio" style="height: 720px"></div>
@@ -66,18 +66,18 @@ function dispose() {
 }
 ```
 
-在页面卸载时调用 `dispose()`。React / Vue 使用对应框架组件管理生命周期，并分别导入 `@aidevlib/bpmn-nova-react/styles.css` 或 `@aidevlib/bpmn-nova-vue/styles.css`。SSR 应用只在客户端挂载视觉实例。
+Call `dispose()` when the page unmounts. React / Vue components manage their own lifecycle; import `@aidevlib/bpmn-nova-react/styles.css` or `@aidevlib/bpmn-nova-vue/styles.css` respectively. In SSR applications, mount visual instances on the client only.
 
-## 文档与示例
+## Documentation & Examples
 
-- [官网文档首页](https://bpmn-nova.aidevlib.com) · [组件参数与事件](https://bpmn-nova.aidevlib.com/components/) · [公开 API](https://bpmn-nova.aidevlib.com/api/)
-- [审批树设计器](https://bpmn-nova.aidevlib.com/guide/flow-tree) · [审批轨迹接入](https://bpmn-nova.aidevlib.com/guide/runtime)
-- [定制指南](https://bpmn-nova.aidevlib.com/customization/) · [属性面板扩展](https://bpmn-nova.aidevlib.com/customization/properties-panel)
-- [在线示例说明](https://bpmn-nova.aidevlib.com/examples/) · [仓库示例代码](examples/) · [更新日志](CHANGELOG.md)
-- [AI 接入指南](https://bpmn-nova.aidevlib.com/guide/ai)：从随包或官网的 [`llms.txt`](llms.txt) 开始，需要完整上下文时读取 [`llms-full.txt`](llms-full.txt)
-- [Issues 问题反馈](https://github.com/aidevlib/bpmn-nova/issues)
+- [Documentation Home](https://bpmn-nova.aidevlib.com) · [Components](https://bpmn-nova.aidevlib.com/components/) · [Public API](https://bpmn-nova.aidevlib.com/api/)
+- [FlowTree Designer](https://bpmn-nova.aidevlib.com/guide/flow-tree) · [Approval Trace Integration](https://bpmn-nova.aidevlib.com/guide/runtime)
+- [Customization](https://bpmn-nova.aidevlib.com/customization/) · [Properties Panel Extensions](https://bpmn-nova.aidevlib.com/customization/properties-panel)
+- [Live Examples](https://bpmn-nova.aidevlib.com/examples/) · [Repository Examples](examples/) · [Changelog](CHANGELOG.md)
+- [AI Integration Guide](https://bpmn-nova.aidevlib.com/guide/ai): start with [`llms.txt`](llms.txt), then read [`llms-full.txt`](llms-full.txt) for complete context
+- [Issues](https://github.com/aidevlib/bpmn-nova/issues)
 
-## 本地构建与测试
+## Local builds and tests
 
 ```bash
 npm run build:packages
