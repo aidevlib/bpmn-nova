@@ -31,6 +31,30 @@ function iconNode(id, className = 'nova-icon nova-icon-sm') {
   return item;
 }
 
+const SVG_NS = 'http://www.w3.org/2000/svg';
+const BRAND_MARK_SHAPES = Object.freeze([
+  ['path', { class: 'nova-brand-left', d: 'M21.8 0H31.8L11.28 54H1.28C0.45 54 0 53.3 0.28 52.5L20.2 1.2C20.48 0.45 21.05 0 21.8 0Z' }],
+  ['path', { class: 'nova-brand-top-arc', d: 'M38 0H41A27 27 0 0 1 67.85 24.2H54.72A14 14 0 0 0 41 13H33.06Z' }],
+  ['path', { class: 'nova-brand-bottom', d: 'M54.72 29.8H67.85A27 27 0 0 1 44 53.83V40.68A14 14 0 0 0 54.72 29.8Z' }],
+  ['path', { class: 'nova-brand-bottom', d: 'M22.42 41H38V54H17.48Z' }],
+  ['rect', { class: 'nova-brand-pill-top', x: '29.5', y: '19', width: '14', height: '5.5', rx: '2.75' }],
+  ['rect', { class: 'nova-brand-pill-bottom', x: '34.5', y: '29.5', width: '14', height: '5.5', rx: '2.75' }],
+]);
+
+function createBrandMarkSvg() {
+  const svg = document.createElementNS(SVG_NS, 'svg');
+  svg.setAttribute('class', 'nova-studio-brand-svg');
+  svg.setAttribute('viewBox', '0 0 68 54');
+  svg.setAttribute('fill', 'none');
+  svg.setAttribute('aria-hidden', 'true');
+  for (const [tag, attrs] of BRAND_MARK_SHAPES) {
+    const shape = document.createElementNS(SVG_NS, tag);
+    for (const [key, value] of Object.entries(attrs)) shape.setAttribute(key, value);
+    svg.appendChild(shape);
+  }
+  return svg;
+}
+
 function mountSlot(slot, container, context) {
   if (!slot) return null;
   if (slot instanceof HTMLElement) { container.appendChild(slot); return null; }
@@ -307,7 +331,8 @@ export class BpmnStudioShell {
     this.container.innerHTML = '';
     const header = node('header', 'nova-studio-header');
     const brand = node('div', 'nova-studio-brand');
-    const brandMark = node('span', 'nova-studio-brand-mark', 'N');
+    const brandMark = node('span', 'nova-studio-brand-mark');
+    brandMark.appendChild(createBrandMarkSvg());
     const brandCopy = node('div', 'nova-studio-brand-copy');
     brandCopy.append(node('strong', '', 'BPMN Nova'), node('span', '', this.studio.model.name));
     brand.append(brandMark, brandCopy);

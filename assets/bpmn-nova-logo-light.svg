@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 58" fill="none">
+  <g transform="translate(2, 2)">
+    <path d="M21.8 0H31.8L11.28 54H1.28C0.45 54 0 53.3 0.28 52.5L20.2 1.2C20.48 0.45 21.05 0 21.8 0Z" fill="#5b64e6"/>
+    <path d="M38 0H41A27 27 0 0 1 67.85 24.2H54.72A14 14 0 0 0 41 13H33.06Z" fill="#828af0"/>
+    <path d="M54.72 29.8H67.85A27 27 0 0 1 44 53.83V40.68A14 14 0 0 0 54.72 29.8Z" fill="#c4cbf8"/>
+    <path d="M22.42 41H38V54H17.48Z" fill="#c4cbf8"/>
+    <rect x="29.5" y="19" width="14" height="5.5" rx="2.75" fill="#3eb882"/>
+    <rect x="34.5" y="29.5" width="14" height="5.5" rx="2.75" fill="#5b64e6"/>
+  </g>
+  <text x="82" y="39" fill="#222a3c" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="29" font-weight="700" letter-spacing="-0.6">BPMN Nova</text>
+</svg>

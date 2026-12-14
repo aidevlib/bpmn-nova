@@ -3,7 +3,18 @@
 .nova-studio-header[hidden], .nova-studio-left[hidden], .nova-studio-right[hidden], .nova-studio-statusbar[hidden] { display: none !important; }
 .nova-studio-header { min-width: 0; border-bottom: 1px solid var(--nova-color-divider, #e4e8f0); background: var(--nova-color-surface, #fff); display: grid; grid-template-columns: minmax(180px, auto) auto minmax(0, 1fr); align-items: center; gap: 18px; padding: 0 12px 0 14px; }
 .nova-studio-brand { min-width: 0; display: flex; align-items: center; gap: 10px; }
-.nova-studio-brand-mark { flex: none; width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; color: var(--nova-color-text-inverse, #fff); background: linear-gradient(145deg, var(--nova-color-primary, #5362da), var(--nova-color-primary-hover)); font-size: var(--nova-font-size-md); font-weight: var(--nova-font-weight-bold); box-shadow: var(--nova-shadow-sm); }
+.nova-studio-brand-mark { flex: none; width: 32px; height: 26px; display: inline-flex; align-items: center; justify-content: center; }
+.nova-studio-brand-svg { display: block; width: 100%; height: 100%; }
+.nova-studio-brand-mark .nova-brand-left { fill: #5b64e6; }
+.nova-studio-brand-mark .nova-brand-top-arc { fill: #828af0; }
+.nova-studio-brand-mark .nova-brand-bottom { fill: #c4cbf8; }
+.nova-studio-brand-mark .nova-brand-pill-top { fill: #3eb882; }
+.nova-studio-brand-mark .nova-brand-pill-bottom { fill: #5b64e6; }
+[data-nova-theme="dark"] .nova-studio-brand-mark .nova-brand-left { fill: #888ef4; }
+[data-nova-theme="dark"] .nova-studio-brand-mark .nova-brand-top-arc { fill: #abb4f6; }
+[data-nova-theme="dark"] .nova-studio-brand-mark .nova-brand-bottom { fill: #e1e6fc; }
+[data-nova-theme="dark"] .nova-studio-brand-mark .nova-brand-pill-top { fill: #6acd9b; }
+[data-nova-theme="dark"] .nova-studio-brand-mark .nova-brand-pill-bottom { fill: #858ef3; }
 .nova-studio-brand-copy { min-width: 0; display: grid; gap: 2px; }
 .nova-studio-brand-copy strong { color: var(--nova-tone-primary-foreground, #3443b8); font-size: var(--nova-font-size-md); line-height: 20px; font-weight: var(--nova-font-weight-bold); letter-spacing: -.01em; }
 .nova-studio-brand-copy span { max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--nova-color-text-muted, #7c8799); font-size: var(--nova-font-size-xs); line-height: 14px; }

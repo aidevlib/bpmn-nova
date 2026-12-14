@@ -1,4 +1,8 @@
-# BPMN Nova
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/bpmn-nova-logo-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/bpmn-nova-logo-light.svg">
+  <img alt="BPMN Nova" src="assets/bpmn-nova-logo-light.svg" height="44">
+</picture>
 
 [简体中文（默认）](README.md) · **English**
 

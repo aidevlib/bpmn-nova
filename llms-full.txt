@@ -321,7 +321,11 @@ Before changing Nova package versions, publishing, or recovering a partial relea
 
 <!-- SOURCE: README.md -->
 
-# BPMN Nova
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/bpmn-nova-logo-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/bpmn-nova-logo-light.svg">
+  <img alt="BPMN Nova" src="docs/assets/bpmn-nova-logo-light.svg" height="44">
+</picture>
 
 **简体中文（默认）** · [English](README.en.md)
 
