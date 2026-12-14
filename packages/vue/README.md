@@ -53,14 +53,15 @@ function handleChange(model, reason, nextXml) {
 
 `initialXml` 由宿主提供。组件负责实例生命周期；SSR 应用只在客户端挂载。`xml` / `model` 用于外部替换输入，事件中的 XML 是草稿输出。
 
-## 相关链接
+## 完整文档与相关链接
 
-- [GitHub 仓库](https://github.com/aidevlib/bpmn-nova)
-- [Vue 示例](https://github.com/aidevlib/bpmn-nova/tree/main/examples)
-- [更新日志](https://github.com/aidevlib/bpmn-nova/blob/main/CHANGELOG.md)
-- [问题反馈](https://github.com/aidevlib/bpmn-nova/issues)
+- [官网与在线文档](https://bpmn-nova.aidevlib.com) · [在线 Playground](https://bpmn-nova.aidevlib.com/playground/)
+- [Vue 接入、宿主组合和完整示例](https://bpmn-nova.aidevlib.com/guide/vue)
+- [组件参数与事件](https://bpmn-nova.aidevlib.com/components/)、[公开 API](https://bpmn-nova.aidevlib.com/api/)
+- [审批轨迹接入](https://bpmn-nova.aidevlib.com/guide/runtime)、[自定义扩展](https://bpmn-nova.aidevlib.com/customization/)
+- [更新日志](https://bpmn-nova.aidevlib.com/changelog) · [GitHub 仓库](https://github.com/aidevlib/bpmn-nova) · [Vue 示例](https://github.com/aidevlib/bpmn-nova/tree/main/examples) · [问题反馈](https://github.com/aidevlib/bpmn-nova/issues)
 
-AI 接入从随包的 `llms.txt` 开始；`llms-full.txt` 提供完整离线上下文（组件参数、公开 API、审批轨迹与定制扩展），两份文件都包含在 npm tarball 中。
+AI 接入从随包或官网的 `llms.txt` 开始；`llms-full.txt` 提供完整离线上下文（组件参数、公开 API、审批轨迹与定制扩展），两份文件都包含在 npm tarball 中。
 
 ## License
 

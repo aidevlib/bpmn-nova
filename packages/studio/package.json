@@ -86,7 +86,7 @@
     "url": "git+https://github.com/aidevlib/bpmn-nova.git",
     "directory": "packages/studio"
   },
-  "homepage": "https://github.com/aidevlib/bpmn-nova#readme",
+  "homepage": "https://bpmn-nova.aidevlib.com",
   "bugs": {
     "url": "https://github.com/aidevlib/bpmn-nova/issues"
   },

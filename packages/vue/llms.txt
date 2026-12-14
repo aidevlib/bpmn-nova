@@ -1,6 +1,6 @@
 # BPMN Nova integration runbook
 
-> BPMN Nova is a framework-neutral BPMN 2.0 design, structured approval-tree (FlowTree), viewing, approval-trace, theme, and pure SVG export toolkit for Flowable and Activiti applications. The current release is `0.1.0`.
+> BPMN Nova is a framework-neutral BPMN 2.0 design, structured approval-tree (FlowTree), viewing, approval-trace, theme, and pure SVG export toolkit for Flowable and Activiti applications. The current release is `0.1.0`. Website and documentation: https://bpmn-nova.aidevlib.com.
 
 Use this file as the executable starting point for installing BPMN Nova. Complete the steps in order. Read the co-located `llms-full.txt` only when the selected branch needs advanced customization or complete Interface reference.
 
