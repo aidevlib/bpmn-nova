@@ -1,0 +1,62 @@
+{
+  "name": "@aidevlib/bpmn-nova-vue",
+  "version": "0.1.0",
+  "description": "Vue 3 components and composables for BPMN Nova Designer, Viewer, Studio, Palette and Properties.",
+  "keywords": [
+    "bpmn",
+    "bpmn-2.0",
+    "workflow",
+    "flowable",
+    "activiti",
+    "vue",
+    "components"
+  ],
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "style": "./dist/styles.css",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./styles.css": "./dist/styles.css"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "llms.txt",
+    "llms-full.txt",
+    "LICENSE"
+  ],
+  "sideEffects": [
+    "./dist/styles.css"
+  ],
+  "scripts": {
+    "prepack": "node ../../scripts/check-public-package-versions.mjs && node ../../scripts/build-packages.mjs --package vue",
+    "prepublishOnly": "node ../../scripts/guard-preview-publish.mjs"
+  },
+  "peerDependencies": {
+    "vue": ">=3.3"
+  },
+  "dependencies": {
+    "@aidevlib/bpmn-nova-studio": "0.1.0"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aidevlib/bpmn-nova.git",
+    "directory": "packages/vue"
+  },
+  "homepage": "https://github.com/aidevlib/bpmn-nova#readme",
+  "bugs": {
+    "url": "https://github.com/aidevlib/bpmn-nova/issues"
+  },
+  "license": "Apache-2.0",
+  "publishConfig": {
+    "access": "public"
+  }
+}

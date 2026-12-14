@@ -1,0 +1,65 @@
+# @aidevlib/bpmn-nova-react
+
+BPMN Nova 的 React 18+ Adapter，提供 Studio、FlowTree 审批树、Designer、Viewer、审批轨迹、Properties 和实例 Ref。
+
+> **English summary:** React 18+ components and refs for BPMN Nova process design, FlowTree approval trees, viewing, approval traces, properties, themes, and SVG export.
+
+> 当前版本为 `0.1.0`。React 与 React DOM 由宿主工程提供，本包不会替应用选择或升级框架版本。
+
+![BPMN Nova React 流程工作台](https://raw.githubusercontent.com/aidevlib/bpmn-nova/main/assets/bpmn-nova-designer.jpg)
+
+## 安装
+
+```bash
+npm install @aidevlib/bpmn-nova-react
+```
+
+只安装本包；匹配版本的 `@aidevlib/bpmn-nova-studio` 会作为依赖自动解析。公共 TypeScript 类型直接从 `@aidevlib/bpmn-nova-react` 导入，不需要为类型额外添加 Studio 直依赖。
+
+CSS 必须显式导入 `@aidevlib/bpmn-nova-react/styles.css`；视觉容器及其父级需要具有可计算高度。
+
+## 最小用法
+
+```jsx
+import { useRef } from 'react'
+import { BpmnStudio } from '@aidevlib/bpmn-nova-react'
+import '@aidevlib/bpmn-nova-react/styles.css'
+
+const STUDIO_CONFIG = { ui: { controlSize: 'medium' } }
+
+export function WorkflowEditor({ initialXml }) {
+  const studioRef = useRef(null)
+
+  return (
+    <div style={{ height: 720 }}>
+      <BpmnStudio
+        ref={studioRef}
+        xml={initialXml}
+        engine="flowable"
+        config={STUDIO_CONFIG}
+        mode="design"
+        allowedModes={['design']}
+        theme="auto"
+        onChange={(model, reason, nextXml) => {
+          console.log(reason, nextXml)
+        }}
+      />
+    </div>
+  )
+}
+```
+
+`initialXml` 由宿主提供。组件负责实例生命周期；SSR 应用只在客户端挂载。`xml` / `model` 用于外部替换输入，事件中的 XML 是草稿输出。
+
+## 相关链接
+
+- [GitHub 仓库](https://github.com/aidevlib/bpmn-nova)
+- [React 示例](https://github.com/aidevlib/bpmn-nova/tree/main/examples)
+- [更新日志](https://github.com/aidevlib/bpmn-nova/blob/main/CHANGELOG.md)
+- [问题反馈](https://github.com/aidevlib/bpmn-nova/issues)
+
+AI 接入从随包的 `llms.txt` 开始；`llms-full.txt` 提供完整离线上下文（组件参数、公开 API、审批轨迹与定制扩展），两份文件都包含在 npm tarball 中。
+
+## License
+
+Apache-2.0. See [LICENSE](LICENSE).

@@ -1,0 +1,63 @@
+{
+  "name": "@aidevlib/bpmn-nova-react",
+  "version": "0.1.0",
+  "description": "React components and hooks for BPMN Nova Designer, Viewer, Studio and Properties.",
+  "keywords": [
+    "bpmn",
+    "bpmn-2.0",
+    "workflow",
+    "flowable",
+    "activiti",
+    "react",
+    "components"
+  ],
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "style": "./dist/styles.css",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./styles.css": "./dist/styles.css"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "llms.txt",
+    "llms-full.txt",
+    "LICENSE"
+  ],
+  "sideEffects": [
+    "./dist/styles.css"
+  ],
+  "scripts": {
+    "prepack": "node ../../scripts/check-public-package-versions.mjs && node ../../scripts/build-packages.mjs --package react",
+    "prepublishOnly": "node ../../scripts/guard-preview-publish.mjs"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "dependencies": {
+    "@aidevlib/bpmn-nova-studio": "0.1.0"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aidevlib/bpmn-nova.git",
+    "directory": "packages/react"
+  },
+  "homepage": "https://github.com/aidevlib/bpmn-nova#readme",
+  "bugs": {
+    "url": "https://github.com/aidevlib/bpmn-nova/issues"
+  },
+  "license": "Apache-2.0",
+  "publishConfig": {
+    "access": "public"
+  }
+}

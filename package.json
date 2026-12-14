@@ -1,0 +1,25 @@
+{
+  "name": "bpmn-nova",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "BPMN Nova: independent modern BPMN 2.0 designer, viewer and process instance visualizer for Flowable / Activiti with React and Vue adapters.",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aidevlib/bpmn-nova.git"
+  },
+  "homepage": "https://github.com/aidevlib/bpmn-nova#readme",
+  "bugs": {
+    "url": "https://github.com/aidevlib/bpmn-nova/issues"
+  },
+  "scripts": {
+    "build:packages": "node scripts/build-packages.mjs",
+    "i18n:check": "node scripts/check-i18n-keys.mjs",
+    "release:check-versions": "node scripts/check-public-package-versions.mjs",
+    "test": "node tests/smoke.mjs && node tests/runtime-presentation.mjs && node tests/runtime-trace-projection.mjs && node tests/runtime-transition-routing.mjs && node tests/studio-controller.mjs && node tests/selection-layout.mjs && node tests/context-menu.mjs && node tests/subprocess-scope.mjs && node tests/subprocess-xml.mjs && node tests/parallel-gateway-roles.mjs && node tests/customization.mjs && node tests/properties-visual.mjs && node tests/properties-select.mjs && node tests/edge-label-layer.mjs && node tests/merge-routing.mjs && node tests/scope-navigation.mjs && node tests/studio-shell-composition.mjs && node tests/b1-b7-enhancements.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

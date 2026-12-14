@@ -1,0 +1,97 @@
+{
+  "name": "@aidevlib/bpmn-nova-studio",
+  "version": "0.1.0",
+  "description": "Complete BPMN Nova Studio with Designer, Viewer, Palette, Properties and runtime visualization.",
+  "keywords": [
+    "bpmn",
+    "bpmn-2.0",
+    "workflow",
+    "flowable",
+    "activiti",
+    "studio",
+    "designer",
+    "viewer"
+  ],
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "style": "./dist/styles.css",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./designer": {
+      "types": "./dist/modules/designer/index.d.ts",
+      "import": "./dist/modules/designer/index.js",
+      "default": "./dist/modules/designer/index.js"
+    },
+    "./viewer": {
+      "types": "./dist/modules/viewer/index.d.ts",
+      "import": "./dist/modules/viewer/index.js",
+      "default": "./dist/modules/viewer/index.js"
+    },
+    "./runtime": {
+      "types": "./dist/modules/runtime/index.d.ts",
+      "import": "./dist/modules/runtime/index.js",
+      "default": "./dist/modules/runtime/index.js"
+    },
+    "./theme": {
+      "types": "./dist/modules/theme/index.d.ts",
+      "import": "./dist/modules/theme/index.js",
+      "default": "./dist/modules/theme/index.js"
+    },
+    "./export-svg": {
+      "types": "./dist/modules/export-svg/index.d.ts",
+      "import": "./dist/modules/export-svg/index.js",
+      "default": "./dist/modules/export-svg/index.js"
+    },
+    "./flowable": {
+      "types": "./dist/modules/engine-flowable/index.d.ts",
+      "import": "./dist/modules/engine-flowable/index.js",
+      "default": "./dist/modules/engine-flowable/index.js"
+    },
+    "./activiti": {
+      "types": "./dist/modules/engine-activiti/index.d.ts",
+      "import": "./dist/modules/engine-activiti/index.js",
+      "default": "./dist/modules/engine-activiti/index.js"
+    },
+    "./flow-tree": {
+      "types": "./dist/flow-tree.d.ts",
+      "import": "./dist/flow-tree.js",
+      "default": "./dist/flow-tree.js"
+    },
+    "./styles.css": "./dist/styles.css"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "llms.txt",
+    "llms-full.txt",
+    "LICENSE"
+  ],
+  "sideEffects": [
+    "./dist/styles.css"
+  ],
+  "scripts": {
+    "prepack": "node ../../scripts/check-public-package-versions.mjs && node ../../scripts/build-packages.mjs --package studio",
+    "prepublishOnly": "node ../../scripts/guard-preview-publish.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aidevlib/bpmn-nova.git",
+    "directory": "packages/studio"
+  },
+  "homepage": "https://github.com/aidevlib/bpmn-nova#readme",
+  "bugs": {
+    "url": "https://github.com/aidevlib/bpmn-nova/issues"
+  },
+  "license": "Apache-2.0",
+  "publishConfig": {
+    "access": "public"
+  }
+}

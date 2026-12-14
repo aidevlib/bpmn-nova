@@ -1,0 +1,88 @@
+.nova-svg-export-preview {
+  position: absolute;
+  inset: 0;
+  z-index: 140;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  box-sizing: border-box;
+  background: var(--nova-color-backdrop, rgba(20, 26, 39, .38));
+  color: var(--nova-color-text, #1f2430);
+  font-family: var(--nova-font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif);
+  opacity: 1;
+  transition: opacity .18s ease;
+}
+.nova-svg-export-preview.is-entering,
+.nova-svg-export-preview.is-closing { opacity: 0; }
+.nova-svg-export-dialog {
+  width: min(1120px, 100%);
+  height: min(820px, 100%);
+  min-height: 420px;
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto auto;
+  overflow: hidden;
+  border: 1px solid var(--nova-color-border, #e1e5ec);
+  border-radius: 16px;
+  background: var(--nova-color-surface, #fff);
+  box-shadow: var(--nova-shadow-lg, 0 18px 52px rgba(22, 29, 48, .2));
+  transform: translateY(0) scale(1);
+  transition: transform .2s cubic-bezier(.2, .8, .2, 1);
+}
+.nova-svg-export-preview.is-entering .nova-svg-export-dialog,
+.nova-svg-export-preview.is-closing .nova-svg-export-dialog { transform: translateY(10px) scale(.985); }
+.nova-svg-export-header,
+.nova-svg-export-toolbar,
+.nova-svg-export-footer { display: flex; align-items: center; gap: 12px; padding: 14px 18px; }
+.nova-svg-export-header { justify-content: space-between; border-bottom: 1px solid var(--nova-color-divider, #e9ecf2); }
+.nova-svg-export-heading { display: grid; gap: 3px; }
+.nova-svg-export-heading strong { font-size: 17px; }
+.nova-svg-export-heading span { color: var(--nova-color-text-muted); font-size: 12px; }
+.nova-svg-export-close { width: 34px; height: 34px; border: 0; border-radius: 9px; background: transparent; color: var(--nova-color-text-muted); font-size: 24px; line-height: 1; cursor: pointer; }
+.nova-svg-export-close:hover { background: var(--nova-color-surface-muted); color: var(--nova-color-text); }
+.nova-svg-export-toolbar { justify-content: space-between; flex-wrap: wrap; background: var(--nova-color-surface-subtle); border-bottom: 1px solid var(--nova-color-divider); }
+.nova-svg-export-theme,
+.nova-svg-export-viewport-tools { display: inline-flex; align-items: center; gap: 3px; padding: 3px; border-radius: 9px; background: var(--nova-color-surface); border: 1px solid var(--nova-color-border); }
+.nova-svg-export-theme button,
+.nova-svg-export-viewport-tools button { min-height: 28px; padding: 0 10px; border: 0; border-radius: 6px; background: transparent; color: var(--nova-color-text-secondary); cursor: pointer; }
+.nova-svg-export-theme button.is-active { background: var(--nova-color-primary-soft); color: var(--nova-color-primary); font-weight: 650; }
+.nova-svg-export-theme button:focus-visible,
+.nova-svg-export-viewport-tools button:focus-visible,
+.nova-svg-export-actions button:focus-visible,
+.nova-svg-export-close:focus-visible,
+.nova-svg-export-viewport:focus-visible { outline: 2px solid var(--nova-color-focus-ring); outline-offset: 2px; }
+.nova-svg-export-transparent { display: inline-flex; align-items: center; gap: 7px; color: var(--nova-color-text-secondary); font-size: 12px; cursor: pointer; }
+.nova-svg-export-viewport-tools span { min-width: 46px; text-align: center; color: var(--nova-color-text-muted); font-size: 11px; }
+.nova-svg-export-body { position: relative; min-height: 0; overflow: hidden; background: var(--nova-color-canvas); }
+.nova-svg-export-viewport { position: absolute; inset: 0; overflow: hidden; cursor: grab; touch-action: none; background-color: var(--nova-color-canvas); background-image: linear-gradient(45deg, color-mix(in srgb, var(--nova-color-border) 35%, transparent) 25%, transparent 25%), linear-gradient(-45deg, color-mix(in srgb, var(--nova-color-border) 35%, transparent) 25%, transparent 25%), linear-gradient(45deg, transparent 75%, color-mix(in srgb, var(--nova-color-border) 35%, transparent) 75%), linear-gradient(-45deg, transparent 75%, color-mix(in srgb, var(--nova-color-border) 35%, transparent) 75%); background-size: 20px 20px; background-position: 0 0, 0 10px, 10px -10px, -10px 0; }
+.nova-svg-export-viewport.is-dragging { cursor: grabbing; }
+.nova-svg-export-stage { position: absolute; left: 0; top: 0; width: 1px; height: 1px; transform-origin: 0 0; will-change: transform; }
+.nova-svg-export-image { display: block; max-width: none; user-select: none; pointer-events: none; box-shadow: 0 6px 24px rgba(0, 0, 0, .14); }
+.nova-svg-export-state { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 12px; background: color-mix(in srgb, var(--nova-color-surface) 88%, transparent); color: var(--nova-color-text-secondary); }
+.nova-svg-export-state[hidden] { display: none; }
+.nova-svg-export-state.is-error { color: var(--nova-tone-danger-foreground); }
+.nova-svg-export-spinner { width: 24px; height: 24px; border: 2px solid var(--nova-color-border); border-top-color: var(--nova-color-primary); border-radius: 50%; animation: nova-svg-export-spin .8s linear infinite; }
+.nova-svg-export-state.is-error .nova-svg-export-spinner { display: none; }
+@keyframes nova-svg-export-spin { to { transform: rotate(360deg); } }
+.nova-svg-export-warnings { max-height: 110px; overflow: auto; padding: 10px 18px; border-top: 1px solid var(--nova-tone-warning-border); background: var(--nova-tone-warning-background); color: var(--nova-tone-warning-foreground); font-size: 11px; }
+.nova-svg-export-warnings[hidden] { display: none; }
+.nova-svg-export-warnings strong { display: block; margin-bottom: 4px; }
+.nova-svg-export-warnings ul { margin: 0; padding-left: 18px; }
+.nova-svg-export-footer { justify-content: space-between; border-top: 1px solid var(--nova-color-divider); }
+.nova-svg-export-summary { min-width: 0; overflow: hidden; color: var(--nova-color-text-muted); font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+.nova-svg-export-actions { display: flex; gap: 8px; }
+.nova-svg-export-actions button { min-height: 34px; padding: 0 14px; border: 1px solid var(--nova-color-border); border-radius: 9px; background: var(--nova-color-surface); color: var(--nova-color-text-secondary); cursor: pointer; }
+.nova-svg-export-actions button.is-primary { border-color: var(--nova-color-primary); background: var(--nova-color-primary); color: var(--nova-color-text-inverse, #fff); }
+.nova-svg-export-actions button:disabled { opacity: .48; cursor: not-allowed; }
+@media (max-width: 720px) {
+  .nova-svg-export-preview { padding: 10px; }
+  .nova-svg-export-dialog { width: 100%; height: 100%; min-height: 0; border-radius: 12px; }
+  .nova-svg-export-toolbar { align-items: flex-start; }
+  .nova-svg-export-viewport-tools { order: 3; width: 100%; justify-content: center; }
+  .nova-svg-export-summary { display: none; }
+  .nova-svg-export-footer { justify-content: flex-end; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nova-svg-export-preview,
+  .nova-svg-export-dialog { transition: none; }
+  .nova-svg-export-spinner { animation: none; }
+}

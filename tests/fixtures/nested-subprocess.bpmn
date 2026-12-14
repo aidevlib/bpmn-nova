@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+  xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+  xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+  xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xmlns:flowable="http://flowable.org/bpmn"
+  id="Definitions_Nested"
+  targetNamespace="urn:bpmn-nova:test">
+  <bpmn:process id="Process_NestedFixture" name="嵌套子流程 Fixture" isExecutable="true">
+    <bpmn:subProcess id="SubProcess_A" name="普通子流程">
+      <bpmn:startEvent id="Start_A" name="子流程开始" />
+      <bpmn:userTask id="Task_A" name="子流程审批" />
+      <bpmn:sequenceFlow id="Flow_A" sourceRef="Start_A" targetRef="Task_A" />
+    </bpmn:subProcess>
+    <bpmn:subProcess id="EventSubProcess_B" name="事件子流程" triggeredByEvent="true">
+      <bpmn:startEvent id="Start_B" name="消息触发">
+        <bpmn:messageEventDefinition />
+      </bpmn:startEvent>
+    </bpmn:subProcess>
+    <bpmn:transaction id="Transaction_C" name="事务子流程">
+      <bpmn:serviceTask id="Task_C" name="事务处理" />
+    </bpmn:transaction>
+    <bpmn:adHocSubProcess id="AdHoc_D" name="Ad-hoc 子流程" ordering="Parallel">
+      <bpmn:manualTask id="Task_D" name="临时处理" />
+    </bpmn:adHocSubProcess>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_Nested">
+    <bpmndi:BPMNPlane id="Plane_Nested" bpmnElement="Process_NestedFixture">
+      <bpmndi:BPMNShape id="SubProcess_A_di" bpmnElement="SubProcess_A" isExpanded="true"><dc:Bounds x="120" y="160" width="272" height="126" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Start_A_di" bpmnElement="Start_A"><dc:Bounds x="150" y="200" width="52" height="52" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_A_di" bpmnElement="Task_A"><dc:Bounds x="240" y="182" width="224" height="88" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_A_di" bpmnElement="Flow_A"><di:waypoint x="202" y="226" /><di:waypoint x="240" y="226" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="EventSubProcess_B_di" bpmnElement="EventSubProcess_B" isExpanded="true"><dc:Bounds x="450" y="160" width="272" height="126" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Start_B_di" bpmnElement="Start_B"><dc:Bounds x="500" y="200" width="52" height="52" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Transaction_C_di" bpmnElement="Transaction_C" isExpanded="true"><dc:Bounds x="780" y="160" width="272" height="126" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_C_di" bpmnElement="Task_C"><dc:Bounds x="820" y="182" width="224" height="88" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="AdHoc_D_di" bpmnElement="AdHoc_D" isExpanded="true"><dc:Bounds x="1110" y="160" width="272" height="126" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_D_di" bpmnElement="Task_D"><dc:Bounds x="1150" y="182" width="224" height="88" /></bpmndi:BPMNShape>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

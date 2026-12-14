@@ -1,0 +1,311 @@
+# BPMN Nova integration runbook
+
+> BPMN Nova is a framework-neutral BPMN 2.0 design, structured approval-tree (FlowTree), viewing, approval-trace, theme, and pure SVG export toolkit for Flowable and Activiti applications. The current release is `0.1.0`.
+
+Use this file as the executable starting point for installing BPMN Nova. Complete the steps in order. Read the co-located `llms-full.txt` only when the selected branch needs advanced customization or complete Interface reference.
+
+## 1. Resolve the target application
+
+Before installing or editing code:
+
+1. Locate the target application's `package.json`, source entry, and build configuration.
+2. In a monorepo, select the concrete Web application instead of the workspace root.
+3. Determine whether that application uses Vue, React, or another browser JavaScript/TypeScript stack.
+4. Determine its existing package manager from `packageManager` and lockfiles. Preserve that package manager.
+5. Inspect the application lifecycle and layout so the visual component is mounted only in the browser and receives a computable height.
+
+This step is complete only when one application root, one framework branch, and one package manager are unambiguous. If any is ambiguous, stop before installing and ask the user to identify the target application and framework. Missing framework evidence is not evidence of a Vanilla application.
+
+## 2. Select exactly one public package
+
+| Target application | Public package | Minimum host version |
+| --- | --- | --- |
+| Vue or Nuxt | `@aidevlib/bpmn-nova-vue` | Vue 3.3 |
+| React, Next.js, or Remix | `@aidevlib/bpmn-nova-react` | React 18 |
+| Another confirmed browser JavaScript/TypeScript stack | `@aidevlib/bpmn-nova-studio` | Node 18 for installation/build |
+
+Preserve an already installed public package when it matches the target stack. Do not install historical internal packages such as Core, Designer, Viewer, Runtime, Theme, Export SVG, Properties, or engine profiles. Studio exposes supported `/designer`, `/viewer`, `/runtime`, `/theme`, `/export-svg`, `/flowable`, `/activiti`, and `/flow-tree` subpaths.
+
+Install with the application's existing package manager:
+
+```bash
+npm install @aidevlib/bpmn-nova-vue
+pnpm add @aidevlib/bpmn-nova-vue
+yarn add @aidevlib/bpmn-nova-vue
+```
+
+Replace `bpmn-nova-vue` with `bpmn-nova-react` or `bpmn-nova-studio` only when the selected framework branch requires it. Run one installation command, not all three.
+
+In TypeScript host code, import shared BPMN model types from that same selected public package. Vue and React explicitly re-export `BpmnEdge`, `BpmnNode`, `EdgeType`, `ElementSelection`, `EngineId`, `LayoutOptions`, `NodeType`, and `ProcessModel`; do not add a direct Studio dependency only to obtain these types:
+
+```ts
+import type {
+  BpmnNode,
+  EdgeType,
+  ElementSelection,
+  NodeType,
+  ProcessModel,
+} from '@aidevlib/bpmn-nova-vue'
+```
+
+Use `@aidevlib/bpmn-nova-react` instead in a React application.
+
+This step is complete when the application manifest contains exactly the selected direct BPMN Nova dependency and the package manager finishes without peer-dependency errors.
+
+## 3. Select the visual Interface
+
+Choose the smallest Interface that owns the required experience:
+
+| Requirement | Interface |
+| --- | --- |
+| Complete workbench with Palette, Canvas, Properties, history, import/export, and optional viewing modes | `BpmnStudio` or `createStudioShell()` |
+| Embeddable design canvas without the complete workbench | `BpmnDesigner` |
+| Read-only BPMN, approval path, or mobile timeline | `BpmnViewer` |
+| Custom host layout with official Controller, Canvas, Palette, and Properties modules | external Studio Controller plus adapter components/registries |
+| Structured DingTalk/Feishu-style approval tree compiled to Flowable/Activiti BPMN 2.0 XML | `FlowTreeStudio` (Vue/React) or `FlowTreeShell` (`@aidevlib/bpmn-nova-studio/flow-tree`) |
+
+Use `engine="flowable"` or `engine="activiti"` explicitly from the host workflow engine. Do not infer the engine from BPMN XML namespace declarations alone.
+
+Studio modes are presentation state: `design` means editable process design, `viewer` means read-only process viewing, and `instance` means approval trace. Observe the actual Shell state through `subscribeMode()` or framework mode events; never store it in the BPMN model.
+
+Node geometry is also presentation, not DI normalization. Loading server XML via the component parses its BPMN DI Bounds; XML export already writes model dimensions. The `0.3.5-preview` gateway/data fix scales standard shells to fit those bounds and docks display endpoints without rewriting model geometry or waypoints. Do not resize stored nodes, recreate them, or patch internal CSS to compensate. See [Node DI and visual geometry](docs/src/api/index.md#节点-di-与视觉尺寸) and the customization section in the co-located `llms-full.txt`; `node-geometry` is internal, not another installable package.
+
+## 4. Mount a minimal integration
+
+Every branch must import its own public `styles.css` exactly once and provide a height through the complete parent layout chain.
+
+### Vue
+
+```vue
+<script setup>
+import { ref } from 'vue'
+import { BpmnStudio } from '@aidevlib/bpmn-nova-vue'
+import '@aidevlib/bpmn-nova-vue/styles.css'
+
+const props = defineProps({ initialXml: String })
+const emit = defineEmits(['change'])
+const studioRef = ref(null)
+const config = {
+  modeling: { allowedEdgeTypes: ['sequenceFlow'] },
+  ui: { controlSize: 'medium' },
+}
+
+function handleChange(model, reason, xml) {
+  emit('change', xml)
+}
+</script>
+
+<template>
+  <div style="height: min(760px, calc(100vh - 96px)); min-height: 520px">
+    <BpmnStudio
+      ref="studioRef"
+      :xml="props.initialXml"
+      engine="flowable"
+      :config="config"
+      mode="design"
+      :allowed-modes="['design', 'viewer']"
+      theme="auto"
+      @change="handleChange"
+    />
+  </div>
+</template>
+```
+
+### React
+
+```jsx
+import { useRef } from 'react'
+import { BpmnStudio } from '@aidevlib/bpmn-nova-react'
+import '@aidevlib/bpmn-nova-react/styles.css'
+
+const STUDIO_CONFIG = {
+  modeling: { allowedEdgeTypes: ['sequenceFlow'] },
+  ui: { controlSize: 'medium' },
+}
+
+export function WorkflowEditor({ initialXml, saveDraft }) {
+  const studioRef = useRef(null)
+  return (
+    <div style={{ height: 'min(760px, calc(100vh - 96px))', minHeight: 520 }}>
+      <BpmnStudio
+        ref={studioRef}
+        xml={initialXml}
+        engine="flowable"
+        config={STUDIO_CONFIG}
+        mode="design"
+        allowedModes={['design', 'viewer']}
+        theme="auto"
+        onChange={(model, reason, xml) => saveDraft(xml)}
+      />
+    </div>
+  )
+}
+```
+
+### Vanilla JavaScript/TypeScript
+
+```js
+import {
+  createEmptyProcess,
+  createStudioController,
+  createStudioShell,
+} from '@aidevlib/bpmn-nova-studio'
+import '@aidevlib/bpmn-nova-studio/styles.css'
+
+const config = {
+  modeling: { allowedEdgeTypes: ['sequenceFlow'] },
+  ui: { controlSize: 'medium' },
+}
+
+const studio = createStudioController({
+  model: createEmptyProcess('flowable'),
+  config,
+})
+const shell = createStudioShell({
+  container: document.querySelector('#workflow-studio'),
+  studio,
+  config,
+  mode: 'design',
+  allowedModes: ['design', 'viewer'],
+  theme: 'auto',
+})
+
+const unsubscribe = studio.subscribe((event) => {
+  if (event.type === 'modelChanged') saveDraft(studio.exportXml())
+})
+
+export function disposeWorkflowStudio() {
+  unsubscribe()
+  shell.destroy()
+  studio.destroy()
+}
+```
+
+The Vanilla container needs the same explicit height as the framework examples.
+
+This step is complete when the workbench is visible, the initial XML is rendered, and one edit produces a non-empty exported XML value.
+
+### 4.1 Embed the complete Studio in an existing business workbench
+
+`BpmnStudio` is a complete Header + Palette + Canvas + Properties + Statusbar workbench by default. Preserve that default unless the host already owns a region. Define a stable `studioConfig` object in host code. To keep the Nova Palette and editing tools, replace only the Header start area and explicitly hide Nova Properties:
+
+```vue
+<BpmnStudio
+  ref="studioRef"
+  :xml="xml"
+  engine="activiti"
+  :config="studioConfig"
+  mode="design"
+  :allowed-modes="['design']"
+  theme="auto"
+  @change="handleChange"
+  @selection-change="handleSelectionChange"
+>
+  <template #header-start="{ state, actions }">
+    <!-- Host back action, business icon, process name, and type -->
+  </template>
+  <template #header-actions="{ actions, mode, ui }">
+    <!-- Host Validate / Save / Publish actions. Validation calls actions.validate(). -->
+  </template>
+</BpmnStudio>
+```
+
+- Vue uses native `#header-start` / `#header-actions` / `#header` / `#right` slots. React uses `headerStart` / `headerActions` / `header` / `right` render props. Core uses matching DOM Slots. Native Right support starts in `0.3.5-preview`; inspect the installed declarations before using it.
+- Vue supports `v-model:mode` and `mode-change`; React supports `mode` and `onModeChange`. Framework Header contexts expose the actual reactive `mode`. Core Slots use `getMode()` / `subscribeMode()`.
+- Header Start replaces only the Nova Brand. Header Actions replaces only the default Validate / Import / Export group, so a host can compose Validate / Save / Publish without rebuilding the editing tools. A complete Header replacement calls the public Actions Interface.
+- `actions.validate()` updates Nova's default status summary before emitting a read-only validation result with `source: 'toolbar'`; `shell.validate()` and framework Handle/Expose methods use `source: 'api'`. Vue receives `validation`, React receives `onValidation`, and Core uses `subscribeValidation()`. `valid` means there are no errors; warnings do not block publishing by default.
+- The default Header does not duplicate Fit; use the footer control or `fitView()`.
+- `config.ui.regions` can hide `header`, `left`, `right`, or `footer` without leaving an empty layout track. Config changes update the existing Shell; do not rebuild the Canvas.
+- A host panel can replace right content inside Nova, or live beside the Nova root after explicitly hiding the whole region. For an external design panel use `selection-change` / `onSelectionChange`, covering nodes, edges, multi-selection, clearing, and keyboard selection. Do not substitute `element-click` / `onElementClick`. Use the new `panelSelection` context for selection across read-only modes.
+- Join host business configuration by stable BPMN element ID. Saving, publishing, authorization, upload, and server transactions remain host responsibilities.
+- `theme="auto"` explicitly follows the system theme. The compatibility default remains `light`.
+- Vue and React both export standalone `BpmnPalettePanel` for a fully custom layout. Pass the same external Studio Controller to Canvas, Palette, and Properties.
+
+Group static Studio options under `config`: modeling constraints in `config.modeling`, Header layout in `config.ui`, Viewer display defaults in `config.viewer`, and SVG defaults in `config.export`. Keep model/XML, mode/allowedModes/runtime/projection/theme, resolvers, renderers, registries, callbacks, and Slots at the top level. Deprecated top-level configuration aliases remain compatible and explicitly win when the same item is supplied in both places.
+
+`config.ui.controlSize` defaults to `medium` (32px). `small`, `medium`, and `large` map to 28px, 32px, and 40px; Element Plus `default` and Ant Design `middle` both map to Nova `medium`. A host-specific value must be a strict `24px`–`48px` string such as `36px`; numbers, other units, CSS expressions, and out-of-range values are invalid. Header contexts expose read-only `ui.controlSize` and `ui.controlHeight`, while custom actions inherit `--nova-control-height`, `--nova-header-height`, `--nova-control-font-size`, `--nova-control-padding-inline`, `--nova-control-icon-size`, and `--nova-control-radius`. These sizes never change footer zoom, canvas floating controls, Palette, or Properties.
+
+Core Shell and framework handles expose `getConfig()` and `setConfig()`. The setter validates first and updates UI, Viewer, and Export in place without changing Model, XML, History, Selection, Mode, or Viewport. Modeling allowlists are Controller creation invariants; use the existing `setPropertiesProfile()` only for a runtime Profile change.
+
+### 4.2 Sidebar layout and collapse (0.3.5-preview)
+
+Read `SOURCE: docs/src/customization/index.md`, section `侧栏布局与平滑折叠`, in the co-located `llms-full.txt` before integrating the sidebar interfaces introduced in `0.3.5-preview`. They are not available in the older `0.3.4-preview` package. The host must still provide a computable container height.
+
+- Configure `config.ui.leftPanel/rightPanel.collapsible` (default `true`) and `defaultCollapsed` (wide-layout initialization only, default `false`). `config.ui.rightPanel.layout` defaults to `flex`: Nova supplies a bounded column, the host arranges fixed regions and a `flex: 1; min-height: 0; overflow: auto` body. Use `scroll` for Nova-owned scrolling of the entire content; avoid nested scroll containers unless intentional.
+- Core `slots.right`, Vue `#right`, and React `right` replace only content. Native slots preserve the host application tree and win over same-name Core DOM slots. Do not create another framework root or patch Nova classes. Header/Right contexts share `state`, `mode`, `ui`, and `panelSelection`, plus `studio`, `shell`, and `actions`.
+- Design shows both panels by default; Viewer only the right; Instance hides both. An omitted right region uses mode defaults; explicit `regions.right: 'default'` opts into Instance, while `'hidden'` removes the panel and its toggle. A slot never overrides hidden. Preserve this distinction when reading/updating Config.
+- Collapsed retains an edge toggle; hidden does not. Sidebars animate independently for 200ms and respect reduced motion. The first entry into a Shell container at or below 720px starts collapsible panels collapsed, with separate wide/narrow state memory. Expansion pushes the canvas, never opens a drawer. Content/form/scroll state survives; no automatic Fit occurs. Automatic Viewer projection responds once to the final size.
+- Use `getSidebarState()`, `setSidebarCollapsed(side, collapsed)`, and `subscribeSidebarChange()`. The setter returns `true` only for actual changes; unavailable/redundant requests return `false`. Vue emits `sidebar-change`; React uses `onSidebarChange`. The read-only event contains `side`, `collapsed`, `previousCollapsed`, `mode`, and `source: button | api | responsive | config`.
+- `panelSelection` contains `selection`, `selectedElement`, and `trace`. Core reads/subscribes with `getPanelSelection()` / `subscribePanelSelection()`. Design follows Controller selection; read-only clicks do not rewrite design selection. Do not substitute `state.selection` for the current approval-trace context. Hiding the sidebar does not disable trace clicks, details, or assets.
+- These policies belong to the default Shell, not a complete custom `layout()` or standalone Designer/Viewer. Sidebar UI state must never enter BPMN XML, Model, or History.
+
+### 4.3 Definition-time subtitle, edge label & node decoration presentation
+
+For host-owned definition-time presentation without mutating BPMN XML or replacing `nodeRenderer`:
+- Pass `nodeSubtitleResolver` to Studio, Canvas, or Viewer (returns `string`, `null` to hide, or `undefined` for default).
+- Pass `edgeLabelResolver` (since `0.5.0`) to override sequence flow display labels in both canvas and SVG export; standard BPMN start markers (`/` for `isDefault`, `◇` for `condition`) render automatically.
+- Pass `nodeDecorationResolver` or `elementBadges` (since `0.5.0`) to overlay validation dots/counts, corner icon/pill badges, or border ring accents on standard node cards (reflected in SVG export); multi-instance markers (`|||` / `≡`) render automatically from `loopType` / `multiInstanceLoopCharacteristics`.
+- After host data inside a closure or Map changes, call `refreshPresentation()` (or `setElementBadges()`) on the component handle or Shell without mutating nodes, re-importing XML, or remounting. Instance runtime summaries are never overridden.
+
+### 4.4 Reactive palette, quick-add, insert-on-edge, keyboard shortcuts & readOnly design mode (0.5.0)
+
+- `paletteRegistry` is reactive on React/Vue `BpmnStudio` and `BpmnPalettePanel` (calls `setPaletteRegistry()` in place without remounting, e.g., when switching `zh-CN` ↔ `en-US`). Canvas quick-add and sequence-flow midpoint `+` insert-on-edge (`insertNodeOnEdge()`) honor `paletteRegistry` by default and also accept `quickMenuProvider`.
+- Boundary events auto-detect host activities (`userTask`, `callActivity`, `subProcess`, `serviceTask`, etc.) during palette drop and canvas drag, snap cleanly to the host perimeter, and atomically update `properties.attachedToRef` with undo/redo and BPMN XML sync.
+- Canvas supports `Ctrl/Cmd+A`, `Ctrl/Cmd+C`, `Ctrl/Cmd+V`, `Ctrl/Cmd+D`, and Arrow-key nudge (`Shift` for 10px), ignoring focused inputs. Pass `onDuplicateElements(idMap, detail)` (Vue `@duplicate-elements`) to clone host business configs when nodes/edges are duplicated or pasted.
+- Pass `readOnly` (or call `setReadOnly(true)`) on `BpmnStudio` / `BpmnStudioController` to freeze all canvas mutations while keeping pan, zoom, selection, inspector, and the design layout intact.
+
+## 5. Keep model ownership deterministic
+
+- Treat `xml` and `model` as external replacement inputs. Use the emitted/exported XML as the draft output.
+- A local edit followed by the host echoing the same exported XML must not re-import the model or clear Undo/Redo history.
+- Replace `xml` when the host intentionally loads another server revision or another process.
+- For a custom host layout, create one external Studio Controller and pass the same instance to Canvas, Palette, and Properties. The creator owns that Controller and destroys it.
+- Use stable BPMN element IDs as the join key for host business configuration. BPMN Nova does not own the host's persistence transaction.
+
+This step is complete when edit, undo, redo, save, reload, and intentional external XML replacement all produce the expected model without duplicate remounts.
+
+## 6. Add host constraints before business use
+
+Production workflow applications usually support a subset of BPMN. Configure `config.modeling.allowedNodeTypes` and `config.modeling.allowedEdgeTypes` on the Studio Controller or framework `BpmnStudio`; these reject unsupported imported models and block node/edge creation outside the host contract. The node allowlist filters Palette entries, but one allowed node type may still have multiple Palette presets. Configure matching Palette and Properties registries when the host needs custom labels or business fields.
+
+Use `allowedModes` to expose only host-authorized workbench modes. Runtime changes use `setAllowedModes()` rather than rebuilding the Studio; invalid, empty, or duplicate lists are errors. Pass real Runtime data for instance mode; absence of Runtime data means no approval trace rather than demo business data.
+
+Runtime snapshots store asset references only. The host supplies `runtimeAssetResolver`. BPMN Nova does not execute workflow engines, submit approvals, upload/store attachments, issue permissions, or export PNG/PDF.
+
+For approval-trace integration, read the complete `SOURCE: docs/src/guide/runtime.md` section in the co-located `llms-full.txt` before mapping backend records. It covers instance-bound XML, stable work-item/visit identities, Flowable/Activiti mapping limits, complete approval scenarios, request cancellation, and assets. Runtime data stays top-level; only Studio display configuration belongs in `config.viewer`. Finish this branch only after the guide's relevant integration checks pass; report missing history instead of inventing facts.
+
+Named Runtime type re-exports from the Vue/React facade start in `0.3.5-preview`. Check the installed declarations before using them; the guide gives a Props-based type fallback for older releases. Keep the one-direct-package rule rather than adding Studio for these types.
+
+Read `llms-full.txt` before implementing custom Shell regions, Header composition, Actions, Palette, Properties, Context Menu, Renderer, Runtime, theme, or SVG export behavior. Use only public exports from the one selected package or supported Studio subpaths. `llms-full.txt` is generated by the Nova repository and must not be edited by hand.
+
+## 7. Verify the integration
+
+Run the target application's existing non-destructive quality commands, including its type check and production build. Then verify in a real browser:
+
+1. The component fills its intended container and has complete styles.
+2. Existing BPMN XML imports without losing IDs, names, topology, or DI positions.
+3. Create, connect, edit, delete, Undo, and Redo work in design mode.
+4. Change output is persisted and reloads to the same process.
+5. Intentional external XML replacement loads once and resets history once.
+6. Disallowed node types are unavailable and rejected by import/creation commands; disallowed modes are not rendered and `setMode()` returns `false` without changing state.
+7. Theme changes update the existing instance.
+8. Default `medium`, presets, and a custom value such as `36px` resize only Header controls; invalid `config.ui.controlSize` leaves the previous DOM and configuration intact.
+9. Unmount/remount leaves no duplicate listeners, overlays, or framework instances.
+10. Browser Console has no errors.
+11. If a subtitle resolver is used, verify override, `undefined`, `null`, SVG parity, and that `refreshPresentation()` preserves XML, history, selection, scope, zoom, pan, theme, and mode. Verify Instance summaries are unchanged.
+12. If sidebars are used, verify independent collapse, narrow containers, reduced motion, keyboard focus, host form/scroll preservation, Flex/Scroll behavior, native slot updates, Instance defaults, and selection/event consistency. Keep XML, history, and viewport invariant during ordinary collapse; record automatic projection changes separately.
+
+The installation is complete only when the package is present, the production build succeeds, and the relevant browser checks pass. Report any unverified branch explicitly.
+
+## Maintainer release policy
+
+Before changing Nova package versions, publishing, or recovering a partial release, read the complete `SOURCE: docs/NPM-PACKAGES.md` section in the co-located `llms-full.txt` (or that file in the source repository). It defines mandatory lockstep versions and full releases of all three public packages, including unchanged packages, plus Registry completion checks. This is a maintainer rule, not an instruction for host applications to install all three packages or authorization to publish without a user request.
+
+## Reference
+
+- `README.md`: human-facing product overview and quick start.
+- `docs/src/`: authoritative public documentation for VitePress; maintain detailed integration instructions here.
+- `docs/src/examples/`: example guides with code imported from `examples/website/`; these shared snippets are expanded in `llms-full.txt`.
+- `llms-full.txt`: complete generated AI context containing setup, component, Interface, customization, publishing, and architecture documentation.
+- `docs/src/guide/runtime.md`: authoritative approval-trace guide in the source repository; the full content also ships inside every public package's `llms-full.txt`.
+- `docs/NPM-PACKAGES.md`: authoritative global version and full-release policy, including partial-release recovery.

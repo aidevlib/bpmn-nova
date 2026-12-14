@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_ParallelJoin" targetNamespace="urn:bpmn-nova:test">
+  <bpmn:process id="Process_ParallelJoin" name="并行汇聚测试" isExecutable="true">
+    <bpmn:startEvent id="Start_1" name="开始" />
+    <bpmn:parallelGateway id="Gateway_Split" name="并行分支" gatewayDirection="Diverging" />
+    <bpmn:userTask id="Task_A" name="分支 A" />
+    <bpmn:userTask id="Task_B" name="分支 B" />
+    <bpmn:parallelGateway id="Gateway_Join" name="并行汇聚" gatewayDirection="Converging" />
+    <bpmn:endEvent id="End_1" name="结束" />
+    <bpmn:sequenceFlow id="Flow_Start_Split" sourceRef="Start_1" targetRef="Gateway_Split" />
+    <bpmn:sequenceFlow id="Flow_Split_A" sourceRef="Gateway_Split" targetRef="Task_A" />
+    <bpmn:sequenceFlow id="Flow_Split_B" sourceRef="Gateway_Split" targetRef="Task_B" />
+    <bpmn:sequenceFlow id="Flow_A_Join" name="A 完成" sourceRef="Task_A" targetRef="Gateway_Join" />
+    <bpmn:sequenceFlow id="Flow_B_Join" name="B 完成" sourceRef="Task_B" targetRef="Gateway_Join" />
+    <bpmn:sequenceFlow id="Flow_Join_End" sourceRef="Gateway_Join" targetRef="End_1" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_ParallelJoin">
+    <bpmndi:BPMNPlane id="Plane_ParallelJoin" bpmnElement="Process_ParallelJoin">
+      <bpmndi:BPMNShape id="Start_1_di" bpmnElement="Start_1"><dc:Bounds x="80" y="230" width="42" height="42" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_Split_di" bpmnElement="Gateway_Split"><dc:Bounds x="190" y="215" width="72" height="72" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_A_di" bpmnElement="Task_A"><dc:Bounds x="360" y="100" width="224" height="88" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_B_di" bpmnElement="Task_B"><dc:Bounds x="360" y="310" width="224" height="88" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_Join_di" bpmnElement="Gateway_Join"><dc:Bounds x="690" y="215" width="72" height="72" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_1_di" bpmnElement="End_1"><dc:Bounds x="850" y="230" width="42" height="42" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_Start_Split_di" bpmnElement="Flow_Start_Split"><di:waypoint x="122" y="251" /><di:waypoint x="190" y="251" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Split_A_di" bpmnElement="Flow_Split_A"><di:waypoint x="226" y="215" /><di:waypoint x="226" y="144" /><di:waypoint x="360" y="144" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Split_B_di" bpmnElement="Flow_Split_B"><di:waypoint x="226" y="287" /><di:waypoint x="226" y="354" /><di:waypoint x="360" y="354" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_A_Join_di" bpmnElement="Flow_A_Join"><di:waypoint x="584" y="144" /><di:waypoint x="650" y="144" /><di:waypoint x="650" y="251" /><di:waypoint x="690" y="251" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_B_Join_di" bpmnElement="Flow_B_Join"><di:waypoint x="584" y="354" /><di:waypoint x="650" y="354" /><di:waypoint x="650" y="251" /><di:waypoint x="690" y="251" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Join_End_di" bpmnElement="Flow_Join_End"><di:waypoint x="762" y="251" /><di:waypoint x="850" y="251" /></bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

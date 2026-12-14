@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+  xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+  xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+  xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xmlns:flowable="http://flowable.org/bpmn"
+  id="Definitions_Process_LeaveApproval"
+  targetNamespace="urn:bpmn-nova:process">
+  <bpmn:process id="Process_LeaveApproval" name="请假审批流程" isExecutable="true">
+    <bpmn:startEvent id="StartEvent_1" name="发起" />
+    <bpmn:userTask id="UserTask_Submit" name="提交申请" flowable:assignee="${initiator}" flowable:formKey="leave-form" />
+    <bpmn:userTask id="UserTask_Manager" name="部门经理审批" flowable:assignee="${manager}" flowable:candidateGroups="dept-manager" flowable:formKey="approval-form" />
+    <bpmn:exclusiveGateway id="Gateway_Amount" name="天数判断" />
+    <bpmn:userTask id="UserTask_Director" name="总经理审批" flowable:assignee="${director}" flowable:candidateGroups="director" flowable:formKey="approval-form" />
+    <bpmn:serviceTask id="ServiceTask_Archive" name="归档并通知" flowable:class="com.example.workflow.ArchiveDelegate" />
+    <bpmn:endEvent id="EndEvent_1" name="完成" />
+    <bpmn:sequenceFlow id="Flow_Start_Submit" sourceRef="StartEvent_1" targetRef="UserTask_Submit" />
+    <bpmn:sequenceFlow id="Flow_Submit_Manager" sourceRef="UserTask_Submit" targetRef="UserTask_Manager" />
+    <bpmn:sequenceFlow id="Flow_Manager_Gateway" sourceRef="UserTask_Manager" targetRef="Gateway_Amount" />
+    <bpmn:sequenceFlow id="Flow_To_Director" name="&gt; 3 天" sourceRef="Gateway_Amount" targetRef="UserTask_Director">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression"><![CDATA[${days > 3}]]></bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_Skip_Director" name="≤ 3 天" sourceRef="Gateway_Amount" targetRef="ServiceTask_Archive">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression"><![CDATA[${days <= 3}]]></bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_Director_Archive" sourceRef="UserTask_Director" targetRef="ServiceTask_Archive" />
+    <bpmn:sequenceFlow id="Flow_Archive_End" sourceRef="ServiceTask_Archive" targetRef="EndEvent_1" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_Process_LeaveApproval">
+    <bpmndi:BPMNPlane id="BPMNPlane_Process_LeaveApproval" bpmnElement="Process_LeaveApproval">
+      <bpmndi:BPMNShape id="StartEvent_1_di" bpmnElement="StartEvent_1">
+        <dc:Bounds x="90" y="250" width="52" height="52" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="UserTask_Submit_di" bpmnElement="UserTask_Submit">
+        <dc:Bounds x="205" y="235" width="220" height="82" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="UserTask_Manager_di" bpmnElement="UserTask_Manager">
+        <dc:Bounds x="500" y="235" width="220" height="82" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_Amount_di" bpmnElement="Gateway_Amount">
+        <dc:Bounds x="810" y="242" width="68" height="68" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="UserTask_Director_di" bpmnElement="UserTask_Director">
+        <dc:Bounds x="990" y="125" width="220" height="82" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ServiceTask_Archive_di" bpmnElement="ServiceTask_Archive">
+        <dc:Bounds x="1270" y="235" width="220" height="82" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_1_di" bpmnElement="EndEvent_1">
+        <dc:Bounds x="1575" y="250" width="52" height="52" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_Start_Submit_di" bpmnElement="Flow_Start_Submit">
+        <di:waypoint x="142" y="276" />
+        <di:waypoint x="184" y="276" />
+        <di:waypoint x="184" y="276" />
+        <di:waypoint x="205" y="276" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Submit_Manager_di" bpmnElement="Flow_Submit_Manager">
+        <di:waypoint x="425" y="276" />
+        <di:waypoint x="467" y="276" />
+        <di:waypoint x="467" y="276" />
+        <di:waypoint x="500" y="276" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Manager_Gateway_di" bpmnElement="Flow_Manager_Gateway">
+        <di:waypoint x="720" y="276" />
+        <di:waypoint x="765" y="276" />
+        <di:waypoint x="765" y="276" />
+        <di:waypoint x="810" y="276" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_To_Director_di" bpmnElement="Flow_To_Director">
+        <di:waypoint x="878" y="276" />
+        <di:waypoint x="934" y="276" />
+        <di:waypoint x="934" y="166" />
+        <di:waypoint x="990" y="166" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Skip_Director_di" bpmnElement="Flow_Skip_Director">
+        <di:waypoint x="878" y="276" />
+        <di:waypoint x="1074" y="276" />
+        <di:waypoint x="1074" y="276" />
+        <di:waypoint x="1270" y="276" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Director_Archive_di" bpmnElement="Flow_Director_Archive">
+        <di:waypoint x="1210" y="166" />
+        <di:waypoint x="1252" y="166" />
+        <di:waypoint x="1252" y="276" />
+        <di:waypoint x="1270" y="276" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Archive_End_di" bpmnElement="Flow_Archive_End">
+        <di:waypoint x="1490" y="276" />
+        <di:waypoint x="1533" y="276" />
+        <di:waypoint x="1533" y="276" />
+        <di:waypoint x="1575" y="276" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
