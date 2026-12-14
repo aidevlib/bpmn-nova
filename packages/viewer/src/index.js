@@ -617,9 +617,17 @@ export class BpmnViewer {
       const result = typeof candidate === 'function' ? candidate(context) : candidate;
       return result == null ? null : String(result);
     };
+    const resolvePadding = (value) => {
+      const candidate = typeof value === 'function' ? value(context) : value;
+      if (candidate === undefined || candidate === null || candidate === '') return 'default';
+      if (candidate === 'default' || candidate === 'compact' || candidate === 'none') return candidate;
+      if (typeof candidate === 'number') return Number.isFinite(candidate) ? `${Math.max(0, candidate)}px` : 'default';
+      return String(candidate);
+    };
     return {
       title: resolve(this.timelineOptions.title, this.model.name || this.i18n.t('timeline.defaultTitle')),
       description: resolve(this.timelineOptions.description, this.i18n.t('timeline.defaultDescription')),
+      padding: resolvePadding(this.timelineOptions.padding),
     };
   }
 

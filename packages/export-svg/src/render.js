@@ -584,7 +584,15 @@ function renderDefaultNode({ document, group, node, model = null, starterOptions
     : null;
   const ringStroke = !hasStatus && decoration?.ringTone ? tone(theme, decoration.ringTone).strong : null;
   group.appendChild(svgElement(document, 'rect', { x, y, width, height, rx: 12, fill: colors.surface, stroke: hasStatus ? statusTone.border : (ringStroke || colors.border), 'stroke-width': presentation?.status === 'active' || ringStroke ? 2 : 1.2, filter: 'url(#nova-export-shadow)' }));
-  group.appendChild(svgElement(document, 'rect', { x: x + 4, y: y + 12, width: 3, height: Math.max(12, height - 24), rx: 1.5, fill: typeTone.strong }));
+  const accentY = y + 12;
+  const accentH = Math.max(12, height - 24);
+  const accentW = 3;
+  const accentR = Math.min(3, accentH / 2);
+  group.appendChild(svgElement(document, 'path', {
+    d: `M ${x} ${accentY} H ${x + accentW - accentR} Q ${x + accentW} ${accentY} ${x + accentW} ${accentY + accentR} V ${accentY + accentH - accentR} Q ${x + accentW} ${accentY + accentH} ${x + accentW - accentR} ${accentY + accentH} H ${x} Z`,
+    fill: typeTone.strong,
+    opacity: 0.85,
+  }));
   group.appendChild(svgElement(document, 'rect', { x: iconX, y: iconY, width: iconSize, height: iconSize, rx: 8, fill: typeTone.background }));
   appendIcon(document, group, icon, { x: iconX + 8, y: iconY + 8, width: iconSize - 16, height: iconSize - 16 }, typeTone.foreground);
   if (fittedTitle) group.appendChild(svgElement(document, 'text', { x: copyX, y: titleY, fill: colors.text, 'font-size': titleTypography.fontSize, 'font-weight': titleTypography.fontWeight, 'font-family': titleTypography.fontFamily, 'clip-path': titleClip }, fittedTitle));

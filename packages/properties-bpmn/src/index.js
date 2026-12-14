@@ -1,4 +1,4 @@
-import { NODE_DEFINITIONS, resolveGatewayRole, resolveSwimlaneLabelPlacement } from '../../core/src/index.js';
+import { NODE_DEFINITIONS, STARTER_TASK_PRESET, createStarterTaskPreset, isStarterTask, resolveGatewayRole, resolveSwimlaneLabelPlacement } from '../../core/src/index.js';
 import { resolveI18n } from '../../i18n/src/index.js';
 import { propertyEntry, propertyGroup } from '../../properties-core/src/index.js';
 
@@ -10,6 +10,19 @@ const eventRefs = {
   escalation: { resource: 'escalations', labelKey: 'properties.bpmn.eventRefEscalation' },
 };
 
+function starterOptionsFor(context) {
+  const starterConfig = context.studio?.getState?.().starterTask;
+  return {
+    enabled: starterConfig?.enabled !== false,
+    detectFromTopology: starterConfig?.detectFromTopology !== false,
+  };
+}
+
+function isCurrentNodeStarter(context) {
+  if (context.kind !== 'node' || !context.element) return false;
+  return isStarterTask(context.element, context.model, starterOptionsFor(context));
+}
+
 function nodeTypeOptions(context) {
   const i18n = resolveI18n(context);
   const currentKind = context.definition?.kind;
@@ -18,11 +31,20 @@ function nodeTypeOptions(context) {
     : currentKind === 'task' || currentKind === 'container'
       ? ['task', 'container']
       : [currentKind];
-  return Object.entries(NODE_DEFINITIONS)
+  const options = Object.entries(NODE_DEFINITIONS)
     .filter(([type, def]) => type !== 'generic'
       && compatible.includes(def.kind)
       && context.studio?.canChangeNodeType?.(context.element?.id, type) !== false)
     .map(([value, def]) => ({ value, label: i18n.elementTypeLabel(value, def.label) }));
+  if (compatible.includes('task') && starterOptionsFor(context).enabled) {
+    const userTaskIndex = options.findIndex((item) => item.value === 'userTask');
+    const canSelectStarter = isCurrentNodeStarter(context)
+      || context.studio?.canChangeNodeType?.(context.element?.id, 'userTask', STARTER_TASK_PRESET.preset) !== false;
+    if (userTaskIndex >= 0 && canSelectStarter) {
+      options.splice(userTaskIndex, 0, { value: 'starterTask', label: i18n.t('elementTypes.starterTask') });
+    }
+  }
+  return options;
 }
 
 function idValidator(value, context) {
@@ -76,8 +98,10 @@ const basicProvider = {
         propertyEntry({ id: 'id', label: 'Element ID', path: 'id', required: true, validate: idValidator, level: 'developer' }),
         propertyEntry({
           id: 'node-type', type: 'select', label: t('properties.bpmn.nodeType'), options: nodeTypeOptions,
-          getValue: (ctx) => ctx.element.type,
-          setValue: (ctx, value) => ctx.designer.changeNodeType(ctx.element.id, value),
+          getValue: (ctx) => (isCurrentNodeStarter(ctx) ? 'starterTask' : ctx.element.type),
+          setValue: (ctx, value) => (value === 'starterTask'
+            ? ctx.designer.changeNodeType(ctx.element.id, 'userTask', createStarterTaskPreset({ i18n: resolveI18n(ctx) }))
+            : ctx.designer.changeNodeType(ctx.element.id, value)),
         }),
         propertyEntry({ id: 'bpmn-type', type: 'readonly', label: 'BPMN Type', getValue: (ctx) => ctx.definition?.bpmnType || ctx.element.bpmnType, level: 'developer' }),
       ],

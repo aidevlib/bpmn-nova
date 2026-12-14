@@ -1,6 +1,6 @@
 {
   "name": "bpmn-nova",
-  "version": "0.1.0",
+  "version": "1.0.2",
   "private": true,
   "type": "module",
   "description": "BPMN Nova: independent modern BPMN 2.0 designer, viewer and process instance visualizer for Flowable / Activiti with React and Vue adapters.",

@@ -1,6 +1,6 @@
 {
   "name": "@aidevlib/bpmn-nova-vue",
-  "version": "0.1.0",
+  "version": "1.0.2",
   "description": "Vue 3 components and composables for BPMN Nova Designer, Viewer, Studio, Palette and Properties.",
   "keywords": [
     "bpmn",
@@ -41,7 +41,7 @@
     "vue": ">=3.3"
   },
   "dependencies": {
-    "@aidevlib/bpmn-nova-studio": "0.1.0"
+    "@aidevlib/bpmn-nova-studio": "1.0.2"
   },
   "engines": {
     "node": ">=18"

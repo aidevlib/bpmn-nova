@@ -837,18 +837,25 @@ export class BpmnStudioController {
     const node = getNode(this._model, id);
     const def = NODE_DEFINITIONS[type];
     const becomingStarter = isStarterTaskPreset(type, preset);
-    const sameStarterRole = becomingStarter && readExplicitNodeKind(node) === STARTER_NODE_KIND;
-    if (!node || !def || !this.canChangeNodeType(id, type, preset) || (node.type === type && (!becomingStarter || sameStarterRole))) return false;
+    const wasExplicitStarter = readExplicitNodeKind(node) === STARTER_NODE_KIND;
+    const leavingStarter = !becomingStarter && wasExplicitStarter;
+    const sameStarterRole = becomingStarter && wasExplicitStarter;
+    if (!node || !def || !this.canChangeNodeType(id, type, preset) || (node.type === type && !becomingStarter && !leavingStarter) || (node.type === type && sameStarterRole)) return false;
     if (isEmbeddedSubProcess(node) && !isEmbeddedSubProcess(type) && hasScopeChildren(this._model, id)) return false;
     this._commit('change-node-type', () => {
       const next = createNode(type, node.x, node.y, { id: node.id, name: node.name }, { i18n: this.i18n });
       Object.assign(node, { type, bpmnType: def.bpmnType, width: def.width, height: def.height, originalLocalName: def.localName });
       node.isExpanded = isEmbeddedSubProcess(type) ? false : undefined;
       node.properties = { ...next.properties, ...node.properties };
-      if (type !== 'userTask' && node.properties?.extensionAttributes?.[NOVA_NODE_KIND_ATTR] === STARTER_NODE_KIND) {
-        const nextExt = { ...node.properties.extensionAttributes };
-        delete nextExt[NOVA_NODE_KIND_ATTR];
-        node.properties.extensionAttributes = nextExt;
+      if (leavingStarter) {
+        if (node.properties?.extensionAttributes?.[NOVA_NODE_KIND_ATTR] === STARTER_NODE_KIND) {
+          const nextExt = { ...node.properties.extensionAttributes };
+          delete nextExt[NOVA_NODE_KIND_ATTR];
+          node.properties.extensionAttributes = nextExt;
+        }
+        if (Array.isArray(node.unknownAttributes) && node.unknownAttributes.some((attr) => attr?.name === NOVA_NODE_KIND_ATTR)) {
+          node.unknownAttributes = node.unknownAttributes.filter((attr) => attr?.name !== NOVA_NODE_KIND_ATTR);
+        }
       } else if (becomingStarter) {
         node.properties.extensionAttributes = {
           ...(node.properties.extensionAttributes || {}),

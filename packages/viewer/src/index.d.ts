@@ -117,9 +117,11 @@ export interface ViewerTimelineContext {
   traceProjection: RuntimeTraceProjection | null
   viewer: BpmnViewer
 }
+export type ViewerTimelinePadding = 'default' | 'compact' | 'none' | number | string
 export interface ViewerTimelineOptions {
   title?: string | null | ((context: ViewerTimelineContext) => string | null)
   description?: string | null | ((context: ViewerTimelineContext) => string | null)
+  padding?: ViewerTimelinePadding | ((context: ViewerTimelineContext) => ViewerTimelinePadding | null | undefined)
 }
 export type RuntimeDetailsPlacement = 'popover' | 'center' | 'bottom'
 export interface RuntimeDetailsLayoutOptions {
@@ -183,6 +185,7 @@ export type RuntimeTimelineRenderer = (context: {
   projection: RuntimeTraceProjection
   title: string | null
   description: string | null
+  padding?: ViewerTimelinePadding
   iconRegistry: IconRegistry
   themeState: NovaThemeState
   appearance: RuntimeAppearanceResolver

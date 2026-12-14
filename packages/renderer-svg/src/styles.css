@@ -243,7 +243,7 @@
   box-shadow: 0 1px 2px color-mix(in srgb, var(--nova-runtime-tone-strong) 10%, transparent), var(--nova-shadow-sm);
 }
 .mb-node[data-tone="primary"].mb-node-task { box-shadow: 0 0 0 3px color-mix(in srgb, var(--nova-color-primary) 11%, transparent), var(--nova-shadow-md); }
-.mb-node-accent { position: absolute; left: 4px; top: 18px; bottom: 18px; width: 3px; border-radius: 999px; background: var(--nova-color-primary); opacity: .88; }
+.mb-node-accent { position: absolute; left: -1px; top: 18px; bottom: 18px; width: 3px; border-radius: 0 5px 5px 0; background: var(--nova-color-primary); opacity: .85; }
 .mb-node-task > .mb-node-accent { top: 12px; bottom: 12px; }
 .mb-node-type-userTask .mb-node-accent { background: var(--nova-tone-user-task-strong, #efa63a); }
 .mb-node-type-userTask.mb-node-role-starter .mb-node-accent,
@@ -814,10 +814,15 @@ button.mb-runtime-action-summary:hover, button.mb-runtime-action-summary:focus-v
 .mb-runtime-timeline-host { position: relative; width: 100%; height: 100%; min-height: 0; overflow: hidden; background: var(--nova-color-surface-subtle, #f7f8fb); color: var(--mb-text); font-family: var(--nova-font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", Arial, sans-serif); }
 .mb-runtime-timeline-scroll { width: 100%; height: 100%; min-height: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--nova-color-border-strong, #d9dee7) transparent; }
 .mb-runtime-timeline-scroll::-webkit-scrollbar { width: 4px; }.mb-runtime-timeline-scroll::-webkit-scrollbar-thumb { border-radius: 999px; background: var(--nova-color-border-strong, #d9dee7); }
-.mb-runtime-timeline { width: 100%; min-height: 100%; box-sizing: border-box; margin: 0; padding: 18px 16px 40px; background: var(--nova-color-surface, #fff); }
-.mb-runtime-timeline-header { display: grid; gap: 2px; padding: 0 0 16px; border-bottom: 1px solid var(--nova-color-divider, #edf0f5); }
+.mb-runtime-timeline { --_nova-timeline-pt: 16px; --_nova-timeline-px: 16px; --_nova-timeline-pb: 24px; width: 100%; min-height: 100%; box-sizing: border-box; margin: 0; padding: var(--nova-timeline-padding, var(--nova-timeline-padding-top, var(--_nova-timeline-pt)) var(--nova-timeline-padding-x, var(--_nova-timeline-px)) var(--nova-timeline-padding-bottom, var(--_nova-timeline-pb))); background: var(--nova-color-surface, #fff); }
+.mb-runtime-timeline.is-headerless { --_nova-timeline-pt: 8px; --_nova-timeline-pb: 16px; }
+.mb-runtime-timeline.is-padding-compact { --_nova-timeline-pt: 10px; --_nova-timeline-px: 12px; --_nova-timeline-pb: 14px; }
+.mb-runtime-timeline.is-padding-compact.is-headerless { --_nova-timeline-pt: 4px; --_nova-timeline-pb: 10px; }
+.mb-runtime-timeline.is-padding-none { padding: 0; }
+.mb-runtime-timeline-header { display: grid; gap: 2px; padding: 0 0 12px; border-bottom: 1px solid var(--nova-color-divider, #edf0f5); }
 .mb-runtime-timeline-header strong { font-size: var(--nova-font-size-lg, 16px); line-height: 22px; font-weight: var(--nova-font-weight-bold, 700); }.mb-runtime-timeline-header span { color: var(--mb-muted); font-size: var(--nova-font-size-sm, 12px); line-height: 18px; }
-.mb-runtime-timeline-list { padding-top: 10px; }
+.mb-runtime-timeline-list { padding-top: 0; }
+.mb-runtime-timeline-header + .mb-runtime-timeline-list { padding-top: var(--nova-timeline-list-gap-top, 12px); }
 .mb-runtime-timeline-item { position: relative; min-width: 0; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 10px; padding: 7px 0; }
 .mb-runtime-timeline-item:not(:last-child)::before { content: ''; position: absolute; left: 16px; top: 38px; bottom: -10px; width: 2px; border-radius: 2px; background: var(--nova-color-divider); }
 .mb-runtime-timeline-rail { position: relative; z-index: 1; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; color: var(--nova-runtime-tone-foreground, var(--nova-tone-neutral-foreground)); background: var(--nova-runtime-tone-background, var(--nova-tone-neutral-background)); }
@@ -860,9 +865,10 @@ button.mb-runtime-action-summary:hover, button.mb-runtime-action-summary:focus-v
 .mb-runtime-timeline-transition-main strong { font-size: var(--nova-font-size-md, 14px); line-height: 20px; }
 .mb-runtime-timeline-transition-main span, .mb-runtime-timeline-transition-card p { margin: 0; font-size: var(--nova-font-size-sm, 12px); line-height: 18px; }
 .mb-runtime-timeline-group { margin: 8px 0; border: 0; border-radius: 12px; background: var(--nova-color-surface-subtle); overflow: hidden; }.mb-runtime-timeline-group-summary { min-height: 48px; padding: 0 12px; display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; align-items: center; gap: 8px; color: var(--nova-color-text-secondary); cursor: pointer; }.mb-runtime-timeline-group-summary strong { font-size: var(--nova-font-size-md, 14px); line-height: 20px; }.mb-runtime-timeline-group-summary span { color: var(--mb-muted); font-size: var(--nova-font-size-sm, 12px); line-height: 18px; }.mb-runtime-timeline-group-body { padding: 4px 10px 10px; border-top: 1px solid var(--nova-color-divider); }.mb-runtime-timeline-item.is-group-child { grid-template-columns: 28px minmax(0, 1fr); }.mb-runtime-timeline-item.is-group-child .mb-runtime-timeline-rail { width: 28px; height: 28px; border-radius: 8px; }.mb-runtime-timeline-item.is-group-child::before { left: 13px; top: 32px; }
-.mb-runtime-timeline-empty { padding: 60px 20px; color: var(--mb-muted); text-align: center; font-size: var(--nova-font-size-sm, 12px); line-height: 18px; }
+.mb-runtime-timeline-empty { padding: 48px 20px; color: var(--mb-muted); text-align: center; font-size: var(--nova-font-size-sm, 12px); line-height: 18px; }
+.mb-runtime-timeline.is-headerless .mb-runtime-timeline-empty, .mb-runtime-timeline.is-padding-compact .mb-runtime-timeline-empty, .mb-runtime-timeline.is-padding-none .mb-runtime-timeline-empty { padding: 32px 16px; }
 .mb-runtime-details-layer.is-timeline.placement-popover .mb-runtime-details-popover { border-radius: 12px; box-shadow: var(--nova-shadow-lg); }
-@media (max-width: 720px) { .mb-runtime-action-media .mb-runtime-asset-file { flex-basis: 100%; }.mb-runtime-timeline { width: 100%; padding: 14px 12px 32px; }.mb-runtime-timeline-header { padding-left: 2px; }.mb-runtime-timeline-item { grid-template-columns: 32px minmax(0, 1fr); gap: 8px; }.mb-runtime-timeline-rail { width: 32px; height: 32px; }.mb-runtime-timeline-item:not(:last-child)::before { left: 15px; top: 36px; }.mb-runtime-timeline-meta { grid-template-columns: minmax(0, 1fr); gap: 0; }.mb-runtime-timeline-meta time { justify-self: start; } }
+@media (max-width: 720px) { .mb-runtime-action-media .mb-runtime-asset-file { flex-basis: 100%; }.mb-runtime-timeline { width: 100%; --_nova-timeline-pt: 12px; --_nova-timeline-px: 12px; --_nova-timeline-pb: 20px; }.mb-runtime-timeline.is-headerless { --_nova-timeline-pt: 6px; --_nova-timeline-pb: 14px; }.mb-runtime-timeline.is-padding-compact { --_nova-timeline-pt: 8px; --_nova-timeline-px: 10px; --_nova-timeline-pb: 12px; }.mb-runtime-timeline.is-padding-compact.is-headerless { --_nova-timeline-pt: 4px; --_nova-timeline-pb: 8px; }.mb-runtime-timeline-header { padding-left: 2px; }.mb-runtime-timeline-item { grid-template-columns: 32px minmax(0, 1fr); gap: 8px; }.mb-runtime-timeline-rail { width: 32px; height: 32px; }.mb-runtime-timeline-item:not(:last-child)::before { left: 15px; top: 36px; }.mb-runtime-timeline-meta { grid-template-columns: minmax(0, 1fr); gap: 0; }.mb-runtime-timeline-meta time { justify-self: start; } }
 .mb-node-svg-icon {
   display: block;
   width: 1em;

@@ -1,4 +1,4 @@
-import { applyContainmentOperation, createNode, createEdge, getNode, getEdge, clearConnectedWaypoints, cloneModel, HistoryStack, autoLayout, beautify, snapNodePosition, NODE_DEFINITIONS, LAYOUT_DENSITIES, isStarterDirectlyAfterStart, isStarterTask, resolveSwimlaneLabelPlacement, validateParallelGateway } from '../../core/src/index.js';
+import { applyContainmentOperation, createNode, createEdge, getNode, getEdge, clearConnectedWaypoints, cloneModel, HistoryStack, autoLayout, beautify, snapNodePosition, NODE_DEFINITIONS, LAYOUT_DENSITIES, NOVA_NODE_KIND_ATTR, STARTER_NODE_KIND, isStarterDirectlyAfterStart, isStarterTask, isStarterTaskPreset, readExplicitNodeKind, resolveSwimlaneLabelPlacement, validateParallelGateway } from '../../core/src/index.js';
 import { createI18n, resolveI18n } from '../../i18n/src/index.js';
 import { DiagramRenderer } from '../../renderer-svg/src/index.js';
 import { importBpmn, exportBpmn } from '../../bpmn-model/src/index.js';
@@ -440,10 +440,14 @@ export class BpmnDesigner {
     this.select({ kind: 'edge', id });
   }
 
-  changeNodeType(id, type) {
+  changeNodeType(id, type, preset = null) {
     const node = getNode(this.model, id);
     const def = NODE_DEFINITIONS[type];
-    if (!node || !def || node.type === type) return;
+    const becomingStarter = isStarterTaskPreset(type, preset);
+    const wasExplicitStarter = readExplicitNodeKind(node) === STARTER_NODE_KIND;
+    const leavingStarter = !becomingStarter && wasExplicitStarter;
+    const sameStarterRole = becomingStarter && wasExplicitStarter;
+    if (!node || !def || (node.type === type && !becomingStarter && !leavingStarter) || (node.type === type && sameStarterRole)) return;
     this._commit('change-node-type', () => {
       const next = createNode(type, node.x, node.y, { id: node.id, name: node.name });
       node.type = type;
@@ -452,6 +456,21 @@ export class BpmnDesigner {
       node.height = def.height;
       node.properties = { ...next.properties, ...node.properties };
       node.originalLocalName = def.localName;
+      if (leavingStarter) {
+        if (node.properties?.extensionAttributes?.[NOVA_NODE_KIND_ATTR] === STARTER_NODE_KIND) {
+          const nextExt = { ...node.properties.extensionAttributes };
+          delete nextExt[NOVA_NODE_KIND_ATTR];
+          node.properties.extensionAttributes = nextExt;
+        }
+        if (Array.isArray(node.unknownAttributes) && node.unknownAttributes.some((attr) => attr?.name === NOVA_NODE_KIND_ATTR)) {
+          node.unknownAttributes = node.unknownAttributes.filter((attr) => attr?.name !== NOVA_NODE_KIND_ATTR);
+        }
+      } else if (becomingStarter) {
+        node.properties.extensionAttributes = {
+          ...(node.properties.extensionAttributes || {}),
+          [NOVA_NODE_KIND_ATTR]: STARTER_NODE_KIND,
+        };
+      }
       clearConnectedWaypoints(this.model, id);
     });
     this.select({ kind: 'node', id });

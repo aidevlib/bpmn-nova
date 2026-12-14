@@ -8,7 +8,7 @@
 
 面向现代 Web 应用的 BPMN 2.0 流程设计、审批树（FlowTree）、只读展示与审批轨迹组件库。独立 DOM / SVG 渲染（零 `bpmn-js` 依赖），支持 Flowable / Activiti XML Profile，以及 Vanilla JavaScript、React 18+ 和 Vue 3.3+ 接入。
 
-[官网与文档](https://bpmn-nova.aidevlib.com) · [快速开始](https://bpmn-nova.aidevlib.com/guide/getting-started) · [BPMN Playground](https://bpmn-nova.aidevlib.com/playground/) · [审批树 Playground](https://bpmn-nova.aidevlib.com/playground/flow-tree/) · [更新日志](https://bpmn-nova.aidevlib.com/changelog)
+[官网与文档](https://bpmn-nova.aidevlib.com/zh/) · [快速开始](https://bpmn-nova.aidevlib.com/zh/guide/getting-started) · [BPMN Playground](https://bpmn-nova.aidevlib.com/playground/?locale=zh-CN) · [审批树 Playground](https://bpmn-nova.aidevlib.com/playground/flow-tree/?locale=zh-CN) · [更新日志](https://bpmn-nova.aidevlib.com/zh/changelog)
 
 ![BPMN Nova 流程设计器与属性面板](assets/bpmn-nova-designer.jpg)
 
@@ -17,7 +17,7 @@
 - **流程展示与审批轨迹**：只读 BPMN、实际审批路径、移动时间线和完整 BPMN 运行态叠加。
 - **嵌入与扩展**：宿主布局、业务属性、节点内容、明暗主题、多语言（`zh-CN` / `en-US`）及纯 SVG 导出。
 
-当前版本为 **`0.1.0`**。组件负责建模、展示和交互；流程执行、审批提交及权限由宿主业务系统负责。完整能力与边界见[项目介绍](https://bpmn-nova.aidevlib.com/guide/overview)。
+当前版本为 **`1.0.2`**。组件负责建模、展示和交互；流程执行、审批提交及权限由宿主业务系统负责。完整能力与边界见[项目介绍](https://bpmn-nova.aidevlib.com/zh/guide/overview)。
 
 ## 安装
 
@@ -25,9 +25,9 @@
 
 | 技术栈 | 安装命令 | 包说明与接入指南 |
 | --- | --- | --- |
-| JavaScript / TypeScript | `npm install @aidevlib/bpmn-nova-studio` | [包说明](packages/studio/README.md) · [官网指南](https://bpmn-nova.aidevlib.com/guide/studio) |
-| React 18+ | `npm install @aidevlib/bpmn-nova-react` | [包说明](packages/react/README.md) · [官网指南](https://bpmn-nova.aidevlib.com/guide/react) |
-| Vue 3.3+ | `npm install @aidevlib/bpmn-nova-vue` | [包说明](packages/vue/README.md) · [官网指南](https://bpmn-nova.aidevlib.com/guide/vue) |
+| JavaScript / TypeScript | `npm install @aidevlib/bpmn-nova-studio` | [包说明](packages/studio/README.md) · [官网指南](https://bpmn-nova.aidevlib.com/zh/guide/studio) |
+| React 18+ | `npm install @aidevlib/bpmn-nova-react` | [包说明](packages/react/README.md) · [官网指南](https://bpmn-nova.aidevlib.com/zh/guide/react) |
+| Vue 3.3+ | `npm install @aidevlib/bpmn-nova-vue` | [包说明](packages/vue/README.md) · [官网指南](https://bpmn-nova.aidevlib.com/zh/guide/vue) |
 
 所有包提供 ESM 与 TypeScript 声明。React / Vue 会自动依赖匹配版本的 Studio；公共类型也从所选框架包导入，无需额外安装内部包。
 
@@ -70,11 +70,11 @@ function dispose() {
 
 ## 文档与示例
 
-- [官网文档首页](https://bpmn-nova.aidevlib.com) · [组件参数与事件](https://bpmn-nova.aidevlib.com/components/) · [公开 API](https://bpmn-nova.aidevlib.com/api/)
-- [审批树设计器](https://bpmn-nova.aidevlib.com/guide/flow-tree) · [审批轨迹接入](https://bpmn-nova.aidevlib.com/guide/runtime)
-- [定制指南](https://bpmn-nova.aidevlib.com/customization/) · [属性面板扩展](https://bpmn-nova.aidevlib.com/customization/properties-panel)
-- [在线示例说明](https://bpmn-nova.aidevlib.com/examples/) · [仓库示例代码](examples/) · [更新日志](CHANGELOG.md)
-- [AI 接入指南](https://bpmn-nova.aidevlib.com/guide/ai)：从随包或官网的 [`llms.txt`](llms.txt) 开始，需要完整上下文时读取 [`llms-full.txt`](llms-full.txt)
+- [官网文档首页](https://bpmn-nova.aidevlib.com/zh/) · [组件参数与事件](https://bpmn-nova.aidevlib.com/zh/components/) · [公开 API](https://bpmn-nova.aidevlib.com/zh/api/)
+- [审批树设计器](https://bpmn-nova.aidevlib.com/zh/guide/flow-tree) · [审批轨迹接入](https://bpmn-nova.aidevlib.com/zh/guide/runtime)
+- [定制指南](https://bpmn-nova.aidevlib.com/zh/customization/) · [属性面板扩展](https://bpmn-nova.aidevlib.com/zh/customization/properties-panel)
+- [在线示例说明](https://bpmn-nova.aidevlib.com/zh/examples/) · [仓库示例代码](examples/) · [更新日志](CHANGELOG.md)
+- [AI 辅助集成](https://bpmn-nova.aidevlib.com/zh/guide/ai)：交互式提示词生成器与场景化提示词模板，配合 [`llms.txt`](llms.txt) / [`llms-full.txt`](llms-full.txt) 驱动 AI 完成接入
 - [Issues 问题反馈](https://github.com/aidevlib/bpmn-nova/issues)
 
 ## 本地构建与测试

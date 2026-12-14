@@ -1,217 +1,247 @@
 # Changelog
 
-## v0.1.0 — @aidevlib 组织迁移首版、内置发起人节点与纯净拓扑导出
+## v1.0.2 — Starter vs. User Task Node-Type Selector, Flush-Left Accent Strip & Starter Usage Docs
 
-发布日期：2026-12-14
+Release Date: 2026-12-14
 
-1. 迁移至 `@aidevlib` npm 组织并统一发布 `0.1.0`（默认 `latest` 通道）：公开包调整为 `@aidevlib/bpmn-nova-studio`、`@aidevlib/bpmn-nova-react` 与 `@aidevlib/bpmn-nova-vue`（React / Vue 适配器精确依赖 `@aidevlib/bpmn-nova-studio@0.1.0`），同步更新全部公开文档、示例与随包 AI 上下文（`llms.txt` / `llms-full.txt`），并补齐仓库根目录与三个公开包的完整 Apache-2.0 `LICENSE` 正文。
-2. 标准 BPMN 设计器内置默认「发起人 / Starter」节点语义与视觉：`STARTER_TASK_PRESET`、`createStarterTaskPreset()`、`isStarterTask()`、`findStarterTask()`、`findStarterTasks()` 与 `isStarterDirectlyAfterStart()`，基于标准 `userTask` 与 `nova:nodeKind="starter"` 并默认开启 `detectFromTopology` 拓扑兜底兼容存量纯净 BPMN XML；新增 `node.starterTask` / `node.starterStartBundle` 图标、明暗双主题 `--nova-tone-starter-task-*` 令牌、`data-node-role="starter"` / `.mb-node-role-starter` 视觉角色与默认副标题「发起人本人」/`Initiator`，同步保持 SVG 导出一致。
-3. 调色板、控制器限额、组合起点模板与校验增强：新增 `config.modeling.starterTask`（支持 `enabled`、`max`、`detectFromTopology` 与 `paletteMode: 'separate' | 'bundled'`），在调色板、快捷添加、连线插点、复制粘贴及 XML 导入中统一执行发起人开关与上限置灰；开启 `paletteMode: 'bundled'` 后可在根流程「常用」分组一键成对拖出 `开始 → 发起人`（支持单步撤销、子流程自动退回独立 `startEvent`），并新增 `createApprovalStarterProcess()`、`STARTER_START_TEMPLATE_ID`、`createStarterStartTemplate()` 与 `createDefaultTemplateRegistry()`；内置校验自动跳过发起人节点缺少办理人告警，并在发起人未直连于开始事件之后时给出告警。
-4. 标准 BPMN XML 导出增强与 `pureTopology` 透传：`BpmnStudioController`、`shell.actions`、`BpmnDesigner` 及 React / Vue 适配器 `exportXml(engine?, options?)` 统一支持 `{ pureTopology: true }` 剥离 `nova:*`、厂商命名空间与 `extensionElements`（含 `association` 与 `messageFlow`），输出纯净 BPMN 2.0 XML；常规导出检测到 `nova:*` 属性时自动补全 `xmlns:nova="urn:bpmn-nova:approval"`；同步补充 `BpmnStudio` 一键美化（`actions.beautify()` / `rerouteEdges()` / `LayoutOptions`）文档。
+1. Distinguished `Starter` from `User Task` in the built-in properties panel: the **Node Type** dropdown now displays `Starter` separately ahead of `User Task` and supports switching between `Starter` and `User Task` (enforcing `config.modeling.starterTask.max` and clearing `nova:nodeKind="starter"` on conversion back to a standard `userTask` in both `BpmnStudioController` and standalone `BpmnDesigner`), while the readonly `BPMN Type` field continues to report standard `bpmn:UserTask`.
+2. Restored the flush-left, right-rounded node accent strip (`left: -1px; border-radius: 0 5px 5px 0`) across both canvas rendering and pure SVG export while preserving all current semantic node-type color tokens (`--nova-tone-starter-task-strong`, `--nova-tone-user-task-strong`, etc.).
+3. Added dedicated bilingual usage documentation for **Starter Node vs. User Task** in Getting Started, Studio Guide, and API Reference (covering `<bpmn:userTask>` compliance, `createApprovalStarterProcess()`, `paletteMode: 'bundled'`, and `{ pureTopology: true }` XML export); all three public packages are aligned on `1.0.2` (default `latest` dist-tag).
 
-兼容与迁移：从历史 `@bpmn-nova/{studio,react,vue}` 迁移至 `@aidevlib/bpmn-nova-{studio,react,vue}` 时仅需替换依赖包名与导入路径（含样式路径），组件 API、事件与 BPMN XML 格式保持兼容；`starterTask` 默认 `paletteMode` 为 `'separate'`、`detectFromTopology` 为 `true`，若宿主不希望对无 `nova:nodeKind` 标记的纯 BPMN `startEvent → userTask` 进行拓扑发起人识别，可显式配置 `config.modeling.starterTask = { detectFromTopology: false }`。
+Compatibility: Fully backward-compatible with `1.0.1`; upgrading requires no changes to existing host integrations or BPMN XML.
+
+## v1.0.1 — Mobile Timeline Headerless Spacing, `timeline.padding` Presets & Full English Website Support
+
+Release Date: 2026-12-14
+
+1. Optimized mobile timeline container spacing and headerless embedding: when both `timeline.title` and `timeline.description` are `null`, `<header class="mb-runtime-timeline-header">` and its bottom divider are omitted, `.mb-runtime-timeline` automatically switches to `.is-headerless` (`.has-header` when present), top list gap collapses cleanly, and empty-state padding shrinks to prevent excessive blank bands inside host tabs, drawers, and cards—while preserving vertical rail connector geometry.
+2. Added `timeline.padding` (`'default' | 'compact' | 'none' | number | string`, or context callback) to `ViewerTimelineOptions` and `RuntimeTimelineRenderer` contexts (along with the new `ViewerTimelinePadding` TypeScript export), plus public CSS custom properties `--nova-timeline-padding`, `--nova-timeline-padding-top`, `--nova-timeline-padding-x`, `--nova-timeline-padding-bottom`, and `--nova-timeline-list-gap-top` so host layouts can customize spacing without `:deep()` overrides.
+3. Added full English documentation and website i18n with English as the default root path (`/`) and Simplified Chinese under `/zh/`, bilingual interactive homepage/example demos, bilingual AI prompt builder, English `llms-full.txt` context, and `?locale=en-US` / `?locale=zh-CN` URL query support across both Playgrounds. All three public packages are aligned at `1.0.1` (default `latest` dist-tag).
+
+Compatibility: Fully backward-compatible with `1.0.0`; upgrading requires no changes to existing component calls or BPMN XML.
+
+## v1.0.0 — General Availability: New Brand Logo, Aligned Website Domain, and Polished Documentation
+
+Release Date: 2026-12-14
+
+1. All three public packages—`@aidevlib/bpmn-nova-studio`, `@aidevlib/bpmn-nova-react`, and `@aidevlib/bpmn-nova-vue`—are promoted to general availability `1.0.0` (default `latest` dist-tag). The React and Vue adapters pin an exact dependency on `@aidevlib/bpmn-nova-studio@1.0.0`, with updated `repository` and `bugs` metadata (`https://github.com/aidevlib/bpmn-nova`) and `homepage` (`https://bpmn-nova.aidevlib.com`).
+2. Rolled out the new BPMN Nova visual identity: the default Studio header brand icon is now a pure inline vector SVG (adapting automatically to light/dark themes with zero external dependencies and no multi-instance ID collisions); the website navbar, browser favicon (including the BPMN and FlowTree playground pages), and GitHub `README.md` / `README.zh-CN.md` use a unified soft blue-violet stepped palette across light and dark modes.
+3. Standardized public documentation and AI context: removed obsolete `0.3.x-preview`, `0.4.x`, and `0.5.0` version gates and legacy compatibility fallbacks, clarifying across the website and bundled `llms.txt` / `llms-full.txt` that all capabilities ship out of the box in `1.0.0`.
+
+Compatibility: Fully backward-compatible with `0.1.0`; upgrading requires no changes to host application code or BPMN XML.
+
+## v0.1.0 — First Release Under @aidevlib Organization, Built-In Starter Node & Pure Topology Export
+
+Release Date: 2026-12-14
+
+1. Migrated to the `@aidevlib` npm organization and released `0.1.0` across all packages (default `latest` dist-tag): public packages are now `@aidevlib/bpmn-nova-studio`, `@aidevlib/bpmn-nova-react`, and `@aidevlib/bpmn-nova-vue` (with the React and Vue adapters pinned to `@aidevlib/bpmn-nova-studio@0.1.0`). Updated all public documentation, examples, and bundled AI context (`llms.txt` / `llms-full.txt`), and added the complete Apache-2.0 `LICENSE` text to the repository root and all three public packages.
+2. Built-in default Starter node semantics and visuals for the standard BPMN designer: added `STARTER_TASK_PRESET`, `createStarterTaskPreset()`, `isStarterTask()`, `findStarterTask()`, `findStarterTasks()`, and `isStarterDirectlyAfterStart()`, built on standard `userTask` with `nova:nodeKind="starter"` and `detectFromTopology` enabled by default for existing plain BPMN XML compatibility; added `node.starterTask` / `node.starterStartBundle` icons, light/dark `--nova-tone-starter-task-*` tokens, `data-node-role="starter"` / `.mb-node-role-starter` visual role styling, and default subtitle `Initiator` (localized per locale), consistently preserved in SVG export.
+3. Palette, controller limits, starter bundle template, and validation enhancements: added `config.modeling.starterTask` (supporting `enabled`, `max`, `detectFromTopology`, and `paletteMode: 'separate' | 'bundled'`), enforcing starter enablement and max count across the palette, quick-add, edge insertion, copy/paste, and XML import. With `paletteMode: 'bundled'`, the root process "Common" palette group lets users drag out a paired `Start → Starter` bundle (supporting single-step undo and falling back to a standalone `startEvent` inside subprocesses); added `createApprovalStarterProcess()`, `STARTER_START_TEMPLATE_ID`, `createStarterStartTemplate()`, and `createDefaultTemplateRegistry()`. Built-in validation automatically skips missing-assignee warnings on Starter nodes and warns when a Starter node is not directly connected after a start event.
+4. Enhanced standard BPMN XML export and `pureTopology` passthrough: `BpmnStudioController`, `shell.actions`, `BpmnDesigner`, and React/Vue adapter `exportXml(engine?, options?)` all support `{ pureTopology: true }` to strip `nova:*` attributes, vendor namespaces, and `extensionElements` (including `association` and `messageFlow`), producing clean BPMN 2.0 XML. Standard export automatically adds `xmlns:nova="urn:bpmn-nova:approval"` when `nova:*` attributes are present. Added documentation for `BpmnStudio` one-click layout (`actions.beautify()`, `rerouteEdges()`, and `LayoutOptions`).
+
+Compatibility & Migration: Migrating from legacy `@bpmn-nova/{studio,react,vue}` to `@aidevlib/bpmn-nova-{studio,react,vue}` only requires updating package names and import paths (including stylesheet imports); component APIs, events, and BPMN XML remain compatible. `starterTask` defaults `paletteMode` to `'separate'` and `detectFromTopology` to `true`; if your host does not want topology-based starter detection for plain BPMN `startEvent → userTask` diagrams without `nova:nodeKind`, explicitly set `config.modeling.starterTask = { detectFromTopology: false }`.
 
 ## v0.4.1 — Structured Approval Tree Designer (FlowTree)
 
-发布日期：2026-12-05
+Release Date: 2026-12-05
 
-1. 新增钉钉 / 飞书风格的结构化审批树设计器独立组件：通过 `@bpmn-nova/studio/flow-tree` 子路径以及 `@bpmn-nova/react`、`@bpmn-nova/vue` 根入口导出 `FlowTreeStudio`、`FlowTreeCanvas`、`FlowTreePropertiesPanel` 与 `useFlowTree` / `createFlowTreeController`，支持完整 11 类业务节点（发起人、审批人、抄送人、办理人、条件分支、并行分支、包容分支、延迟等待、触发器、外部/内嵌子流程、结束）与宿主自定义节点注册，提供彩色卡片头、圆角分支连线、分支折叠、边缘优先级切换、拖拽重排、节点复制、自动解包及撤销/重做交互。
-2. 内置 Flowable / Activiti BPMN 2.0 编译器与双层反编译器（`compileFlowTreeToBpmn`、`exportFlowTreeBpmnXml`、`decompileBpmnToFlowTree`）：支持将审批树直接编译为带自动 DI 布局与 `xmlns:nova="urn:bpmn-nova:approval"` 扩展的可执行 BPMN 2.0 XML（默认“开始事件 + 发起人任务”模式支持退回重提，覆盖会签/或签/依次审批/百分比通过、抄送 `ServiceTask`、条件优先级与默认分支、ISO-8601 定时器、Webhook / Delegate 触发器及外部/内嵌子流程），并支持 L1 无损还原与 L2 结构化图反编译。
-3. 内置完整审批业务属性面板与扩展机制：涵盖 9 种选人模式与异步 `dataProviders` 选人器、空审批人/与发起人相同/自动去重/超时与按钮操作权限配置、可视化多组 `AND/OR` 条件构建器（含实时 JUEL 预览与高级表达式模式）、表单字段权限矩阵（支持列级批量设值与自定义字段）及内嵌子流程步骤编辑；支持 `nodePanels`、`nodeCardRenderer`、`nodeSummaryResolver` 及 React/Vue 原生 `header` / `right` 插槽替换。
-4. 支持 `流程设计`、`流程预览`（审批树 / BPMN 图）与 `审批轨迹`（审批树 + 节点审批详情浮层 / BPMN 图 / 垂直时间轴）三种运行模式、实时校验定位、BPMN XML 预览模态框、纯矢量 SVG 导出预览（浅色 / 深色 / 透明背景）、`zh-CN` / `en-US` 双语同步及 `prefers-reduced-motion` 动效适配；`BpmnViewer` 审批投影同步保留 `nova:nodeKind="cc"` 抄送节点。
-5. 公共包统一发布为正式版 `0.4.1`（默认 `latest` 通道），React / Vue Adapter 精确依赖同版本 `@bpmn-nova/studio@0.4.1`。
+1. Added a standalone DingTalk/Lark-style structured approval tree designer: exports `FlowTreeStudio`, `FlowTreeCanvas`, `FlowTreePropertiesPanel`, and `useFlowTree` / `createFlowTreeController` via `@bpmn-nova/studio/flow-tree` and the root entries of `@bpmn-nova/react` and `@bpmn-nova/vue`. Supports all 11 business node types (Starter, Approver, CC, Handler, Condition Branch, Parallel Branch, Inclusive Branch, Delay Wait, Trigger, External/Embedded Subprocess, and End) plus custom host node registration, featuring colored card headers, rounded branch connectors, collapsible branches, edge priority swapping, drag-and-drop reordering, node duplication, automatic unwrapping, and undo/redo.
+2. Built-in Flowable / Activiti BPMN 2.0 compiler and two-tier decompiler (`compileFlowTreeToBpmn`, `exportFlowTreeBpmnXml`, `decompileBpmnToFlowTree`): compiles approval trees directly into executable BPMN 2.0 XML with auto-calculated DI layout and `xmlns:nova="urn:bpmn-nova:approval"` extensions (defaulting to a "Start Event + Starter Task" pattern supporting return-and-resubmit, covering sequential/parallel/percentage multi-instance approvals, CC `ServiceTask`, condition priorities and default flows, ISO-8601 timers, Webhook/Delegate triggers, and external/embedded subprocesses), and supports lossless L1 restoration as well as L2 structured graph decompilation.
+3. Built-in approval business properties panel and extension hooks: includes 9 assignee selection modes with async `dataProviders`, empty-approver/same-as-starter/auto-dedup/timeout/action permission settings, a visual multi-group `AND/OR` condition builder (with live JUEL preview and advanced expression mode), a form field permissions matrix (with column-level batch assignment and custom fields), and embedded subprocess step editing; supports `nodePanels`, `nodeCardRenderer`, `nodeSummaryResolver`, and native React/Vue `header` / `right` slots.
+4. Supports three runtime modes—Design, Preview (Approval Tree / BPMN Diagram), and Approval Runtime (Approval Tree + node detail popover / BPMN Diagram / Vertical Timeline)—with live validation navigation, a BPMN XML preview modal, pure vector SVG export preview (light / dark / transparent backgrounds), `zh-CN` / `en-US` bilingual sync, and `prefers-reduced-motion` support; `BpmnViewer` runtime projection preserves `nova:nodeKind="cc"` CC nodes.
+5. Public packages unified on stable release `0.4.1` (default `latest` dist-tag), with React/Vue adapters pinning `@bpmn-nova/studio@0.4.1`.
 
-兼容：FlowTree 作为独立组件与子路径提供，不改变既有自由画布 `BpmnStudio`、`BpmnDesigner`、`BpmnViewer` 与 `PropertiesPanel` 的默认 API、样式及行为；从 `0.4.0` 升级无需任何代码迁移。
+Compatibility: FlowTree is shipped as a standalone component and subpath without changing the default APIs, styles, or behavior of the free-form canvas components `BpmnStudio`, `BpmnDesigner`, `BpmnViewer`, and `PropertiesPanel`; upgrading from `0.4.0` requires no migration.
 
 ## v0.4.0 — I18n, Runtime Time Formatting & Timeline Overlay Fix
 
-发布日期：2026-12-04
+Release Date: 2026-12-04
 
-1. 内置零第三方依赖多语言（i18n）：默认提供 `zh-CN` 与 `en-US` 两套完整词典，支持初始化传入 `locale` / `messages` 局部覆盖任意词条键，以及通过 `setLocale(locale?, messages?)` 或 React/Vue 响应式 Prop 在运行中原地切换语言，不重建控制器或画布，保留撤销栈、选中项、视口、子流程作用域与已有节点名称。Studio、React、Vue 根入口同步导出 `zhCN`、`enUS`、`createI18n`、`resolveI18n`、`DEFAULT_LOCALE` 及相关 TypeScript 类型。
-2. 新增运行态时间格式化配置：支持通过 `formatRuntimeTime` 自定义回调或基于 `Intl.DateTimeFormat` 的 `runtimeTimeFormat` 选项（`timeZone`、`locale`、`dateStyle`、`timeStyle`、`hour12`）统一覆盖节点详情（`details`）、驳回/退回记录（`transition`）、移动时间线（`timeline`）与 SVG 导出（`svg`）四个运行态展示面，不影响时间排序、访问归并与失效推断；`BpmnViewer.refreshPresentation()` 在 `instance` 模式下也支持按最新配置原地刷新并保留视口、滚动位置与已打开详情。
-3. 修复移动时间线（`compact`）滚动后浮层错位问题：将外层 `.mb-runtime-timeline-host` 固定为 `overflow: hidden` 的可视区定位容器，新增内层 `.mb-runtime-timeline-scroll` 承载纵向滚动与滚动位置保存/恢复，并补齐 `popover` 详情浮层上下可视区边界钳制；向下滚动后打开底部详情抽屉、附件大图预览与 SVG 导出预览均完整覆盖可视区且不再偏移。
-4. 公共包统一提升为正式版 `0.4.0`（默认 `latest` 通道），Adapter 精确依赖同版本 `@bpmn-nova/studio`。
+1. Built-in zero-dependency internationalization (i18n): ships complete `zh-CN` and `en-US` dictionaries, supports passing `locale` / `messages` at initialization to override any key, and supports switching languages in place at runtime via `setLocale(locale?, messages?)` or reactive React/Vue props without recreating the controller or canvas—preserving the undo stack, selection, viewport, subprocess scope, and existing node labels. Studio, React, and Vue root entries re-export `zhCN`, `enUS`, `createI18n`, `resolveI18n`, `DEFAULT_LOCALE`, and related TypeScript types.
+2. Added runtime timestamp formatting options: customize timestamps uniformly across node details (`details`), rejection/return records (`transition`), mobile timeline (`timeline`), and SVG export (`svg`) via the `formatRuntimeTime` callback or `Intl.DateTimeFormat`-based `runtimeTimeFormat` (`timeZone`, `locale`, `dateStyle`, `timeStyle`, `hour12`), without affecting chronological sorting, visit grouping, or invalidation inference. `BpmnViewer.refreshPresentation()` in `instance` mode also refreshes in place with the latest formatting config while preserving viewport, scroll position, and open details.
+3. Fixed mobile timeline (`compact`) overlay offset after scrolling: made the outer `.mb-runtime-timeline-host` an `overflow: hidden` viewport anchor container, introduced an inner `.mb-runtime-timeline-scroll` container for vertical scrolling and scroll position preservation, and clamped `popover` detail overlays within the vertical viewport bounds so bottom detail drawers, image lightbox previews, and SVG export previews stay aligned after scrolling down.
+4. Public packages promoted to stable release `0.4.0` (default `latest` dist-tag), with adapters pinning the matching `@bpmn-nova/studio` version.
 
-兼容：默认语言保持 `zh-CN`，未传 `locale`、`messages`、`formatRuntimeTime` 或 `runtimeTimeFormat` 时默认文案与运行态时间展示与 `0.3.9-preview` 一致；安装命令无需再附加 `@preview` 标签。
+Compatibility: Default locale remains `zh-CN`; when `locale`, `messages`, `formatRuntimeTime`, and `runtimeTimeFormat` are omitted, default copy and runtime timestamp formatting match `0.3.9-preview`. Installation commands no longer require `@preview`.
 
 ## v0.3.9 Preview — Canvas Head & Header Fit
 
-发布日期：2026-11-15
+Release Date: 2026-11-15
 
-1. 新增 `config.ui.canvasHead`：`editingMode: false` 隐藏画布左上角的“编辑模式”徽标，`scopePath: 'nested'` 只在子流程等嵌套作用域显示作用域路径；没有可显示内容时浮动头部不留空白与点击区域。`setConfig()` 更新后立即生效，非法取值抛 `TypeError`。类型 `StudioCanvasHeadConfig` 从 Studio、React、Vue 根声明入口导出。
-2. `allowedModes` 只有一种时，默认 Header 不再显示无法切换的模式切换；运行时 `setAllowedModes()` 增减模式时随之出现或消失。
-3. 修复容器宽度不超过 1120px 时 Header 换成两行、撤销、一键美化与 `headerActions` 内容被遮挡无法点击的问题；实例模式的审批轨迹视图切换仍显示在中间。
-4. 公共包统一提升为 `0.3.9-preview`，Adapter 精确依赖同版本 Studio。
+1. Added `config.ui.canvasHead`: `editingMode: false` hides the "Editing mode" badge in the top-left of the canvas, and `scopePath: 'nested'` shows the scope breadcrumb only inside nested scopes such as subprocesses; when nothing is visible, the floating head leaves no blank space or hit area. `setConfig()` applies updates immediately, and invalid values throw `TypeError`. `StudioCanvasHeadConfig` is exported from Studio, React, and Vue root type entry points.
+2. When `allowedModes` contains only a single mode, the default Header no longer renders a non-interactive mode switcher; adding or removing modes via `setAllowedModes()` at runtime toggles its visibility dynamically.
+3. Fixed an issue where container widths of 1120px or narrower caused the Header to wrap onto two lines and obscured undo, beautify, and `headerActions` buttons; the instance-mode approval runtime view toggle remains centered.
+4. Public packages updated to `0.3.9-preview`, with adapters pinning the matching Studio version.
 
-兼容：不传 `canvasHead` 时浮动头部与 `0.3.8-preview` 一致。只允许一种模式时不再显示模式切换属于默认行为变化；需要该控件的宿主请至少允许两种模式。
+Compatibility: Omitting `canvasHead` preserves the `0.3.8-preview` floating head behavior. Hiding the mode switcher when only one mode is allowed is a default behavior change; hosts that want the switcher visible must allow at least two modes.
 
 ## v0.3.8 Preview — Node Limits, Element Reveal & Import Errors
 
-发布日期：2026-11-14
+Release Date: 2026-11-14
 
-1. 新增 `config.modeling.nodeLimits`，按节点类型限制数量（例如只允许一个开始事件）。上限按整个模型统计、包含全部子流程作用域，与 `allowedNodeTypes` 一样只在创建 Controller 时生效。
-2. 控制器新增 `canAddNode()`、`canChangeNodeType()`、`nodeLimitReason()`；创建节点、创建模板、快捷新增、节点类型转换和 XML 导入五条路径共用同一判断。失败沿用各自既有约定：`createNode()` / `createTemplate()` / 导入抛错，`quickAdd()` 返回 `null`，`changeNodeType()` 返回 `false`，均不提交、不写入撤销栈。
-3. 界面同步生效：调色板项（含宿主注册的自定义项）在超限时禁用、不可拖拽并显示原因，模型变化后自动恢复；快捷添加菜单与属性面板“节点类型”下拉过滤超限类型；节点与包含超限类型的**模板**在拖放时静默返回 `null`，不再把异常抛进浏览器事件回调。
-4. `BpmnCanvas` 新增 `revealElement(id, options?)` 与 `setViewportState()`。节点、连线（含自动布线的连线）都能定位；`zoom` 支持保持缩放、按 `fitSelection()` 的算法拟合，或指定目标缩放。元素在子流程中时先切换作用域再定位，编号不存在返回 `false` 且不改变视口与选择。React Ref 与 Vue Expose 同步提供。
-5. React、Vue 根声明入口补齐签名中用到的全部公开类型，宿主在 pnpm 严格模式下无需 `@bpmn-nova/studio` 直依赖即可 `import type`。
-6. 新增 `onImportError`（React）与 `import-error`（Vue）：`xml` 解析失败，或被 `allowedNodeTypes` / `edgeTypes` / `nodeLimits` 拒绝时，首次失败挂载空流程、更新失败保留当前模型，组件不再因导入异常而卸载；未提供回调时改为 `console.error` 输出一次。
-7. `BpmnStudio`、`BpmnDesigner`、`BpmnViewer` 与 `useBpmnStudio` 的回调改为传出不可变快照：`onChange` / `change`、`onSelectionChange` / `selection-change`、`onScopeChange` / `scope-change` 的参数都是事件里已克隆的副本，宿主直接放进框架状态即可获得新引用并正常重新渲染。
-8. 公共包统一提升为 `0.3.8-preview`，Adapter 精确依赖同版本 Studio。
+1. Added `config.modeling.nodeLimits` to enforce per-type node count limits (for example, allowing at most one start event). Counts are evaluated across the entire model including all subprocess scopes and, like `allowedNodeTypes`, apply at controller creation time.
+2. Added `canAddNode()`, `canChangeNodeType()`, and `nodeLimitReason()` to the controller; node creation, template creation, quick-add, node type conversion, and XML import all share the same limit checks. Failures follow each path's existing convention: `createNode()`, `createTemplate()`, and import throw, `quickAdd()` returns `null`, and `changeNodeType()` returns `false`, without committing or recording undo history.
+3. Synchronized UI enforcement: palette items (including host-registered custom items) are disabled, non-draggable, and display the reason when limits are reached, recovering automatically as the model changes; the quick-add menu and the properties panel "Node Type" dropdown filter out limit-exceeded types; dropping nodes or **templates** containing limit-exceeded types silently returns `null` instead of throwing into browser event handlers.
+4. Added `revealElement(id, options?)` and `setViewportState()` to `BpmnCanvas`. Works on both nodes and edges (including auto-routed edges); `zoom` supports preserving current zoom, fitting with `fitSelection()`, or zooming to a target scale. If the element is inside a subprocess, the scope switches before revealing; nonexistent IDs return `false` without changing the viewport or selection. Also exposed on React Ref and Vue Expose.
+5. React and Vue root type entries now re-export all public types used in their signatures so hosts under strict pnpm isolation can `import type` without a direct dependency on `@bpmn-nova/studio`.
+6. Added `onImportError` (React) and `import-error` (Vue): when `xml` parsing fails or is rejected by `allowedNodeTypes` / `edgeTypes` / `nodeLimits`, initial failures mount an empty process and update failures retain the current model instead of unmounting the component; when no callback is provided, the error is logged once via `console.error`.
+7. Callbacks on `BpmnStudio`, `BpmnDesigner`, `BpmnViewer`, and `useBpmnStudio` now emit immutable snapshots: arguments to `onChange` / `change`, `onSelectionChange` / `selection-change`, and `onScopeChange` / `scope-change` are pre-cloned copies so hosts can store them directly in framework state and trigger re-renders reliably.
+8. Public packages updated to `0.3.8-preview`, with adapters pinning the matching Studio version.
 
-兼容：不配置 `nodeLimits` 时行为与 `0.3.7-preview` 一致。`revealElement()` 不影响 `getSelectionBounds()` / `fitSelection()` 的既有语义，选中工具栏与右键菜单定位不变。回调参数从内部引用变为快照属于行为修正：依赖“改写回调参数可影响画布”的写法不再生效，依赖引用恒定的实现需要改为读取新快照。`error.message` 仍面向开发者，解析失败时会拼接浏览器解析器原文，展示给终端用户的文案由宿主决定。
+Compatibility: Without `nodeLimits`, behavior matches `0.3.7-preview`. `revealElement()` does not alter `getSelectionBounds()` / `fitSelection()` semantics, selection toolbar positioning, or context menu placement. Emitting snapshots instead of internal references is a bug fix: code that relied on mutating callback arguments to affect the canvas will no longer work, and implementations relying on reference equality should read the new snapshot. `error.message` remains developer-oriented and appends the browser XML parser message on parse errors; hosts decide what message to display to end users.
 
 ## v0.3.7 Preview — Compact Timeline Avatars
 
-发布日期：2026-09-08
+Release Date: 2026-09-08
 
-1. Compact 移动时间线的人工任务卡在标题左侧展示处理人头像；有 `participant.avatarUrl` 时出图，否则用名字首字，与默认节点详情一致。
-2. 会签多人叠放最多两个头像，其余以 `+N` 表示；预测节点、自动任务和驳回/退回条不画头像。
-3. 移动时间线的 SVG 导出与确认预览使用同一套处理人头像：有图则嵌入 Data URL，失败或未提供时回退姓名首字。
-4. 公共包统一提升为 `0.3.7-preview`，Adapter 精确依赖同版本 Studio。
+1. Human task cards in the Compact mobile timeline now display the assignee avatar to the left of the title—rendering `participant.avatarUrl` when present, or the initial letter of the name otherwise, matching default node details.
+2. Multi-instance approval stacks up to two avatars and indicates remaining participants with `+N`; predicted nodes, automated tasks, and rejection/return bars do not render avatars.
+3. Mobile timeline SVG export and confirmation preview share the same assignee avatar rendering: images are embedded as Data URLs, falling back to name initials on load failure or when absent.
+4. Public packages updated to `0.3.7-preview`, with adapters pinning the matching Studio version.
 
-兼容：不新增 Runtime 字段或 Resolver；只写 `assignee` 名字的旧 Snapshot 仍显示首字。路径图节点和操作行本轮不变。
+Compatibility: Adds no new runtime fields or resolvers; legacy snapshots specifying only an `assignee` name still render initials. Diagram nodes and action rows are unchanged in this release.
 
 ## v0.3.6 Preview — Runtime Semantics & Viewport Preservation
 
-发布日期：2026-09-07
+Release Date: 2026-09-07
 
-1. 同一实例更新 Runtime 时保留画布缩放、平移和仍有效的选择；Compact Timeline 保留滚动。隐藏或零尺寸容器不会用空矩形计算 Fit。
-2. `setRegions()` 只调整区域布局，不再自动 Fit；主动 `fitView()` 与底部最佳视图保持不变。
-3. 共享 Runtime 明确 Element / 工作项 / Visit 三套 ID，新增 `invalidatedElementIds`，并提供 `inspectRuntime()` 诊断入口。
-4. 时间比较与展示分离：`parseRuntimeInstant()` / `formatRuntimeInstant()` 供详情、Timeline 和 SVG 共用，不再补毫秒或把数组下标当成时间。
-5. 按有效 Visit 聚合重办、会签/或签和并发独立执行；当前摘要使用 `latestAction`，历史非空意见留在 `latestNonEmptyComment`。
-6. Vue/React 根入口导出上述 Runtime 函数与类型；`activityState()` 声明与实现均为访问状态对象。
-7. 公共包统一提升为 `0.3.6-preview`，Adapter 精确依赖同版本 Studio。
+1. Updating `runtime` on an existing instance now preserves canvas zoom, pan, and still-valid selection; Compact Timeline preserves scroll position. Hidden or zero-sized containers no longer compute fit bounds from an empty rect.
+2. `setRegions()` only updates region layout and no longer triggers automatic fit; explicit `fitView()` and footer fit actions remain unchanged.
+3. Shared runtime contracts clearly separate Element, Work Item, and Visit IDs, add `invalidatedElementIds`, and provide `inspectRuntime()` for diagnostics.
+4. Separated timestamp comparison from display formatting: `parseRuntimeInstant()` and `formatRuntimeInstant()` are shared across details, Timeline, and SVG export without fabricating milliseconds or treating array indices as timestamps.
+5. Aggregated rework, parallel/any-of multi-instance approvals, and concurrent executions by active Visit; current summaries use `latestAction`, while historical non-empty comments stay in `latestNonEmptyComment`.
+6. Vue and React root entries export the runtime helpers and types above; both `activityState()` declarations and implementations return visit state objects.
+7. Public packages updated to `0.3.6-preview`, with adapters pinning the matching Studio version.
 
-兼容：旧 `invalidatedActivityIds` 仍表示 BPMN 元素 ID；无时区旧时间可解析并诊断歧义；展示计算不改写 Model、XML、History 和 Runtime 原始记录。
+Compatibility: Legacy `invalidatedActivityIds` continues to represent BPMN element IDs; timezone-naive timestamps remain parseable with ambiguity diagnostics; presentation calculations never mutate Model, XML, History, or raw Runtime records.
 
 ## v0.3.5 Preview — Sidebar Composition, Geometry Compatibility & Runtime Integration
 
 ### Added
 
-- Vue 原生 `#right` 与 React `right` Render Prop，复用 Core `slots.right`，在宿主应用树内替换右侧内容；Header/Right Context 共用响应式 `panelSelection`，Core 提供 `getPanelSelection()` / `subscribePanelSelection()`。
-- `config.ui.leftPanel/rightPanel` 配置独立折叠，右侧支持默认 Flex 与整体 Scroll；Shell 和框架 Handle/Expose 提供折叠状态、设置与订阅方法，Vue `sidebar-change` / React `onSidebarChange` 同步发送只读事件。
-- 左右分隔线中点常驻折叠按钮，200ms 可反向过渡、减少动态效果支持及键盘语义；宽窄屏独立记忆状态，窄容器首次收起、展开挤压画布而非抽屉。
-- 独立审批轨迹接入指南：匹配 XML 与 Snapshot、Flowable/Activiti 字段映射及版本边界、宿主纯转换器、单人/等待/会签/或签/驳回重入场景、Vue/React/Core 刷新与交互、资源解析及验收排错。
-- Vue/React 根声明入口显式重导出 14 个 Runtime 数据、点击事件与资源 Resolver 类型；旧发布版可通过 Props 推导类型，不需要 Studio 直依赖。
-- 指南纳入 AI 文档生成来源，随根及三个公共包的 `llms-full.txt` 提供完整离线上下文。
+- Native Vue `#right` slot and React `right` render prop reusing Core `slots.right` to replace right-sidebar content inside the host application tree; Header and Right contexts share reactive `panelSelection`, and Core provides `getPanelSelection()` / `subscribePanelSelection()`.
+- Independent collapsible state for `config.ui.leftPanel` and `config.ui.rightPanel`, with default Flex layout and full Scroll layout options on the right; Shell and framework Handle/Expose provide collapse getters, setters, and subscriptions, while Vue `sidebar-change` / React `onSidebarChange` emit read-only events.
+- Persistent collapse buttons centered on the left and right splitter dividers with 200ms reversible transitions, `prefers-reduced-motion` support, and keyboard semantics; wide and narrow viewports remember collapse state independently, collapsing on first load in narrow containers and resizing the canvas rather than overlaying as a drawer.
+- Dedicated Approval Runtime integration guide covering XML-to-Snapshot matching, Flowable/Activiti field mappings and version boundaries, pure host transformers, single-approver/waiting/parallel/any-of/rejection-reentry scenarios, Vue/React/Core refresh and interaction, resource resolvers, and verification troubleshooting.
+- Vue and React root type entries explicitly re-export 14 runtime data, click event, and resource resolver types; older releases can infer types from props without a direct Studio dependency.
+- Integrated the runtime guide into AI documentation generation so `llms-full.txt` at the repo root and inside all three public packages provides complete offline context.
 
 ### Changed
 
-- Studio Instance 默认隐藏右侧；显式 `regions.right: 'default'` 可开启，`hidden` 移除整个区域和按钮。Config 保留未配置意图，插槽不覆盖隐藏规则。
-- 右侧默认 Flex 下内置标题固定、内容滚动；自定义内容的表单和滚动状态在收起/隐藏后保留，不重建 Canvas 或自动 Fit。
-- 使用文档补齐内容替换、隐藏/收起区别、Flex/Scroll、框架示例、事件与响应式选择；Playground 不新增演示控件。
-- 根版本及 Studio、React、Vue 统一为 `0.3.5-preview`，React/Vue 精确依赖同版本 Studio；全局统一版本与三个公共包全量发布规则见发布文档。
+- Studio Instance mode hides the right sidebar by default; set `regions.right: 'default'` to show it, or `'hidden'` to remove both the region and collapse button. Config preserves unconfigured intent, and slots never override `'hidden'`.
+- In default Flex layout on the right sidebar, the built-in header stays pinned while content scrolls; custom form state and scroll positions survive collapsing and hiding without recreating the Canvas or triggering automatic fit.
+- Documentation expanded with content replacement, hidden vs. collapsed semantics, Flex vs. Scroll layout, framework examples, events, and reactive selection; the Playground adds no extra demo controls.
+- Root and Studio/React/Vue package versions unified to `0.3.5-preview` with exact `@bpmn-nova/studio` pinning; see the release docs for unified versioning and full-suite publishing rules.
 
 ### Fixed
 
-- 五类网关、数据对象和数据存储的标准内部图形按实际容器等比缩小并明确居中，修复小尺寸 BPMN DI 下的溢出、标签重叠和连接错位；保留默认尺寸外观与既有事件修复。
-- DOM 与纯 SVG 通过内部 `node-geometry` 共用缩放、圆角外轮廓、图标区域、标签定位及显示端点求交；可见连线和命中区域一致，已贴边箭头不继续穿入图形，Runtime 路径同样适用。
-- SVG 自定义 Renderer 先于显示路径准备且每节点仅调用一次，成功接管跳过标准几何与端点校正；原有失败/显式降级行为保持。
+- Internal shapes for all five gateway types, data objects, and data stores now scale proportionally and center cleanly within actual container bounds, fixing overflow, label overlap, and edge misalignment on small BPMN DI bounds while preserving default sizing and event fixes.
+- DOM and pure SVG share `node-geometry` for scaling, rounded outlines, icon bounds, label placement, and display endpoint intersection so visible edges match hit areas and edge-snapped arrows no longer pierce shapes (including runtime paths).
+- Custom SVG renderers run before display path preparation and are invoked once per node; successful custom rendering skips standard geometry and endpoint adjustment while preserving existing fallback behavior.
 
 ### Compatibility
 
-- 旧顶层配置保持显式优先。自定义完整 Layout 与独立 Designer/Viewer 不接管默认侧栏功能，业务持久化职责不变。
-- 几何修复不改变模型 ID、DI Bounds、原始 waypoint、XML 取整与序列化、History 和 Runtime 事实，不新增尺寸 API 或配置。无法求交、退化路径及无效尺寸保守回退。
-- Runtime 接入指南及类型门面不调整 Runtime 算法，也不新增引擎连接器或后端接口；引擎映射参考不等于真实引擎联调完成。
+- Legacy top-level options keep explicit precedence. Custom full layouts and standalone Designer/Viewer components do not adopt default sidebar features; host persistence responsibilities remain unchanged.
+- Geometry fixes do not alter model IDs, DI bounds, raw waypoints, XML rounding/serialization, History, or Runtime facts, and introduce no new size APIs or options. Non-intersecting, degenerate paths and invalid dimensions fall back conservatively.
+- The runtime integration guide and type facade do not change runtime algorithms or add engine connectors/backend APIs; engine mapping examples do not imply live engine integration testing.
 
 ## v0.3.4 Preview — Adapter Facade & Host UI Configuration
 
 ### Added
 
-- `BpmnStudioConfig` 将建模约束、Shell UI、Viewer 展示和 SVG Export 默认选项收敛到 `config.modeling`、`config.ui`、`config.viewer` 与 `config.export`。
-- `config.ui.controlSize` 提供 `small`、`medium`、`large` 和 24px–48px 自定义像素高度；Core/Vue/React Header Context 同步公开只读 `ui`，并提供宿主控件可继承的 CSS Variables。
-- `BpmnStudioShell.getConfig()` / `setConfig()` 及 Vue/React Handle 对应方法，支持在不重建 Canvas 的情况下更新 UI、Viewer 和 Export 配置。
+- `BpmnStudioConfig` consolidates modeling constraints, Shell UI, Viewer presentation, and SVG export defaults under `config.modeling`, `config.ui`, `config.viewer`, and `config.export`.
+- `config.ui.controlSize` supports `small`, `medium`, `large`, and custom `24px–48px` pixel heights; Core, Vue, and React Header contexts expose read-only `ui` along with CSS variables inheritable by host controls.
+- `BpmnStudioShell.getConfig()` / `setConfig()` and matching Vue/React Handle methods update UI, Viewer, and Export configuration without recreating the Canvas.
 
 ### Changed
 
-- 原顶层建模、区域、侧栏宽度、Viewer 与 SVG Export 配置继续兼容并标记 Deprecated；新旧同时出现时保留旧顶层显式值的优先级。
-- Header 控件固定尺寸改为 Config 驱动；默认 `medium` 保持既有 32px 普通控件与 58px Header，底部缩放区、画布浮动工具、Palette 和 Properties 不受影响。
+- Legacy top-level modeling, region, sidebar width, Viewer, and SVG Export options remain supported and marked deprecated; when both old and new options are passed, explicit legacy top-level values take precedence.
+- Header control sizing is now config-driven; the default `medium` preserves the existing 32px controls and 58px Header, leaving the bottom zoom bar, floating canvas tools, Palette, and Properties unaffected.
 
 ### Fixed
 
-- React/Vue 公共声明入口显式重导出常用 Core 模型、选区、图元与布局类型，使宿主只安装所选 Adapter 时也能直接使用 `ProcessModel`、`ElementSelection`、`NodeType`、`EdgeType`、`BpmnNode` 等类型。
+- React and Vue public type entries explicitly re-export common Core model, selection, element, and layout types so hosts installing only their chosen adapter can import `ProcessModel`, `ElementSelection`, `NodeType`, `EdgeType`, `BpmnNode`, and related types directly.
 
 ## v0.3.3 Preview — Embeddable Studio & Renderer Compatibility
 
 ### Added
 
-- Group 多选创建/取消、Category Value 标题与标准 BPMN XML 往返。
-- Group、Participant 与独立 Lane 八向缩放；挂载 Lane 支持相邻分隔线调整。
-- 单流程 Participant / Lane containment、Lane 挂载/重排/拖出、成员归属和容器移动联动。
-- 按 Lane 分区的自动布局，以及 `resolveContainment()` / `applyContainmentOperation()` Core API。
-- Participant 与独立 Lane 的左侧竖排 / 上方横排标题布局；挂载 Lane 自动继承 Pool。
-- `BpmnStudioShell.regions` 与运行时 `getRegions()` / `setRegions()`，隐藏区域不保留布局轨道。
-- 默认与自定义 Header 共用的 `StudioShellActions`，并补齐 Controller `validate()` 类型。
-- Core `slots.headerStart`、Vue `#header-start` / `#header` 与 React `headerStart` / `header` 原生组合入口。
-- Core `slots.headerActions`、Vue `#header-actions` 与 React `headerActions`，用于以宿主“校验 / 保存 / 发布”替换默认 Header 动作组。
-- `BpmnStudioShell.validate()` / `subscribeValidation()`、Vue `validation` 与 React `onValidation`；Nova 内部状态先更新，再发送包含来源、有效性和错误/警告数量的只读结果。
-- Vue 独立 `BpmnPalettePanel`，与 React Adapter 对齐。
-- 可观察且可运行时控制的 Studio Mode Interface：`getMode()`、`getAllowedModes()`、`setMode()`、`setAllowedModes()` 与 `subscribeMode()`，并同步 Vue `v-model:mode` / `mode-change` 和 React `onModeChange`。
-- `NodeSubtitleResolver` 与 `refreshPresentation()`，用于无历史地投影 Design/Viewer 标准节点副标题；Canvas、Viewer、Shell、Vue、React 和 SVG Export 使用同一接口。
+- Multi-select Group creation/ungrouping, Category Value titles, and standard BPMN XML round-tripping.
+- 8-handle resizing for Group, Participant, and standalone Lane elements; attached Lanes support divider drag resizing.
+- Single-process Participant / Lane containment, Lane attach/reorder/detach, membership tracking, and container move sync.
+- Lane-partitioned auto-layout and `resolveContainment()` / `applyContainmentOperation()` Core APIs.
+- Left-vertical and top-horizontal header layouts for Participants and standalone Lanes, with attached Lanes inheriting Pool orientation automatically.
+- `BpmnStudioShell.regions` and runtime `getRegions()` / `setRegions()`, omitting layout grid tracks for hidden regions.
+- Shared `StudioShellActions` across default and custom Headers, plus complete Controller `validate()` typing.
+- Native composition entry points: Core `slots.headerStart`, Vue `#header-start` / `#header`, and React `headerStart` / `header`.
+- Core `slots.headerActions`, Vue `#header-actions`, and React `headerActions` to replace default Header actions with host Validate / Save / Publish controls.
+- `BpmnStudioShell.validate()` / `subscribeValidation()`, Vue `validation`, and React `onValidation`; Nova updates internal state first and then emits a read-only result containing source, validity, and error/warning counts.
+- Standalone Vue `BpmnPalettePanel`, reaching parity with the React adapter.
+- Observable, runtime-controllable Studio Mode interface: `getMode()`, `getAllowedModes()`, `setMode()`, `setAllowedModes()`, and `subscribeMode()`, synced with Vue `v-model:mode` / `mode-change` and React `onModeChange`.
+- `NodeSubtitleResolver` and `refreshPresentation()` to project standard Design/Viewer node subtitles without runtime history; shared across Canvas, Viewer, Shell, Vue, React, and SVG Export.
 
 ### Changed
 
-- 泳道标题统一为普通横排文本整体旋转，修复中英文镜像方向。
-- 标题栏方向纳入 Pool/Lane containment、缩放、成员安全区和自动布局几何。
-- `BpmnNode.containerId` 与 `scopeId` 分离；XML 不写入 Nova 私有 containment 属性。
-- 公共包统一提升为 `0.3.3-preview`，Adapter 精确依赖同版本 Studio，并在打包前执行版本一致性与 AI 文档检查。
-- DOM 与 SVG Export 的定义态默认副标题收敛到内部 `node-presentation` Module；自定义 Renderer 继续优先，Instance Runtime Presentation 不受影响。
-- 默认 Header 移除与底部缩放区重复的“最佳视图”按钮；底部入口和 `fitView()` Interface 保持不变。
+- Unified swimlane titles using rotated horizontal text, fixing mirrored orientation for Chinese and English labels.
+- Header orientation factored into Pool/Lane containment, resizing, member safe zones, and auto-layout geometry.
+- Separated `BpmnNode.containerId` from `scopeId`; XML serialization writes no proprietary Nova containment attributes.
+- Unified public packages on `0.3.3-preview` with exact `@bpmn-nova/studio` dependency pinning and prepack version-consistency and AI-docs checks.
+- Consolidated default definition-time subtitles in DOM and SVG Export into the internal `node-presentation` module; custom renderers retain priority and Instance Runtime Presentation is unaffected.
+- Removed the duplicate "Fit View" button from the default Header; the bottom zoom control and `fitView()` API remain unchanged.
 
 ### Fixed
 
-- Renderer 按实际节点 Bounds 约束并居中事件圆，兼容导入 BPMN 中常见的 36×36 Start/End/Intermediate Event 及更小 Boundary Event，同时保留原始 BPMN DI 与连线 waypoint。
+- Constrained and centered event circles inside actual node bounds in the renderer, improving compatibility with imported BPMN 36×36 Start/End/Intermediate Events and smaller Boundary Events while preserving original BPMN DI and edge waypoints.
 
 ## v0.3.0 Preview — Properties Panel 2.0
 
 ### Added
 
-- 独立 `properties-core / properties-bpmn / properties-flowable / properties-activiti / properties-renderer / properties` 包。
-- `PropertiesRegistry.registerProvider(priority, provider)`、`appliesTo`、Group positioning、Entry validation。
-- Process / Node / Edge Properties Context 与统一 `context.get/set/extensions/data`。
-- 59 个 BPMN Node Type 的组合式右侧属性面板。
-- Flowable / Activiti UserTask、ServiceTask、CallActivity、Async/Retry、Execution/Task/Take Listener、Field Injection 属性。
-- Gateway outgoing Branch Editor：名称 / Condition / Default Flow 集中编辑。
-- 全局 Message / Signal / Error / Escalation Registry。
-- Namespace 编辑、Extension Attribute、Raw Extension Element。
-- Send/Receive Task Message Ref / Operation Ref / Instantiate。
-- 标准 Loop Condition / Test Before / Loop Maximum。
-- Sequence Flow / Message Flow / Association 的属性面板与 Documentation。
-- `registerDataProvider()` 与默认 identity/forms/processes 数据源接口。
-- `registerComponent()` framework-neutral 自定义属性控件。
-- React `BpmnPropertiesPanel` / `createReactPropertyComponent()`。
-- Vue `BpmnPropertiesPanel` / `createVuePropertyComponent()`。
-- Playground 自带企业审批 Provider + 自定义字段示例。
-- Properties API 回归测试与更丰富的 Flowable XML 序列化测试。
+- Modular `properties-core / properties-bpmn / properties-flowable / properties-activiti / properties-renderer / properties` packages.
+- `PropertiesRegistry.registerProvider(priority, provider)`, `appliesTo`, group positioning, and entry validation.
+- Process / Node / Edge Properties Context with unified `context.get/set/extensions/data`.
+- Composable right-side properties panel covering all 59 BPMN node types.
+- Flowable / Activiti UserTask, ServiceTask, CallActivity, Async/Retry, Execution/Task/Take Listener, and Field Injection properties.
+- Gateway outgoing Branch Editor for centralized editing of names, conditions, and default flows.
+- Global Message / Signal / Error / Escalation Registry.
+- Namespace editor, Extension Attributes, and Raw Extension Elements.
+- Send/Receive Task Message Ref / Operation Ref / Instantiate.
+- Standard Loop Condition / Test Before / Loop Maximum.
+- Properties panel and Documentation editing for Sequence Flow / Message Flow / Association.
+- `registerDataProvider()` with default identity/forms/processes data provider interfaces.
+- `registerComponent()` for framework-neutral custom property controls.
+- React `BpmnPropertiesPanel` / `createReactPropertyComponent()`.
+- Vue `BpmnPropertiesPanel` / `createVuePropertyComponent()`.
+- Playground enterprise approval provider and custom field examples.
+- Properties API regression tests and expanded Flowable XML serialization tests.
 
 ### Changed
 
-- 删除设计模式中旧的硬编码 `renderInspector()` 属性表单；Playground 完全由 Properties Registry 驱动。
-- Designer 新增 `on/off` 事件接口、`updateProcess`、`updateEdges`、`changeElementId`，属性变更进入同一 History。
-- Element ID 校验提升为 Process / Node / Edge 全局唯一。
-- BPMN Model 默认属性扩展，Flowable / Activiti Import/Export 支持 Listener、Field、Retry、CallActivity Mapping、Global Resource 等更多配置。
-- Process 点击空白后显示流程级 Properties，而不是空面板。
+- Removed the legacy hardcoded `renderInspector()` form in design mode; the Playground is now driven entirely by the Properties Registry.
+- Added `on/off` events, `updateProcess`, `updateEdges`, and `changeElementId` to Designer so property edits share the unified undo History.
+- Upgraded Element ID validation to enforce global uniqueness across Process, Node, and Edge elements.
+- Expanded BPMN Model default properties and Flowable / Activiti import/export support for listeners, fields, retries, CallActivity mappings, and global resources.
+- Clicking blank canvas space displays Process-level properties instead of an empty panel.
 
 ### Compatibility boundary
 
-本版本建立的是完整 Properties 扩展架构与高频 Flowable/Activiti 属性覆盖，不等同于 BPMN 2.0 / 两个引擎所有历史版本的 100% 属性矩阵。复杂 Moddle Descriptor、SubProcess containment、完整 IO/Data Association 和真实引擎部署 CI 继续在后续版本推进。
+This release establishes the extensible Properties architecture and covers high-frequency Flowable/Activiti properties rather than a 100% attribute matrix across all historical BPMN 2.0 and engine versions. Complex Moddle Descriptors, SubProcess containment, full IO/Data Associations, and live engine deployment CI are planned for future releases.
 
 ## v0.2.6 Preview — Infinite Canvas
 
-- 逻辑无限坐标、负坐标、无限 Pan。
-- Renderer 动态 Scene Bounds，移除固定 World Size。
-- BPMN DI 保留负坐标。
+- Logical infinite coordinates, negative coordinates, and infinite pan.
+- Dynamic Scene Bounds in the renderer, removing the fixed World Size limit.
+- BPMN DI preserves negative coordinates.
 
 ## v0.2.5 Preview — Connect Existing UX
 
-- `→` 激活态、四向目标 Port、反方向已有节点连接。
+- Active `→` state, four-directional target ports, and reverse connection to existing nodes.
 
 ## v0.2.4 Preview — Compact Layout / Stable Routing
 
-- 默认间距收紧、自适应正交路由，修复近距离 U 型异常。
+- Tighter default spacing and adaptive orthogonal routing, fixing close-range U-turn artifacts.
 
 ## v0.2.3 Preview — Density / Label Tokens
 
-- 标签固定 padding + max width 自动换行。
-- Beautify 紧凑/标准/舒展。
+- Fixed label padding with `max-width` automatic line wrapping.
+- Compact / Standard / Relaxed spacing presets for Beautify.

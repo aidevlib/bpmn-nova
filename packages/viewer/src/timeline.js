@@ -221,6 +221,7 @@ export function renderDefaultRuntimeTimeline({
   projection,
   title,
   description,
+  padding = 'default',
   iconRegistry,
   onItemClick,
   onDetailsRequest,
@@ -284,7 +285,19 @@ export function renderDefaultRuntimeTimeline({
     }));
   });
   if (!sequence.length) list.appendChild(element('div', 'mb-runtime-timeline-empty', translator.t('timeline.empty')));
-  if (title !== null || description !== null) {
+  const hasHeader = title !== null || description !== null;
+  root.classList.add(hasHeader ? 'has-header' : 'is-headerless');
+  if (padding === 'compact') {
+    root.classList.add('is-padding-compact');
+  } else if (padding === 'none') {
+    root.classList.add('is-padding-none');
+  } else if (padding && padding !== 'default') {
+    const resolvedPadding = typeof padding === 'number'
+      ? (Number.isFinite(padding) ? `${Math.max(0, padding)}px` : null)
+      : String(padding);
+    if (resolvedPadding) root.style.setProperty('--nova-timeline-padding', resolvedPadding);
+  }
+  if (hasHeader) {
     const header = element('header', 'mb-runtime-timeline-header');
     if (title !== null) header.appendChild(element('strong', '', title));
     if (description !== null) header.appendChild(element('span', '', description));

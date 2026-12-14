@@ -176,9 +176,11 @@ export interface RuntimeTraceProjectionOptions {
   showStartMilestone?: boolean
   showEndMilestone?: boolean
 }
+export type ViewerTimelinePadding = 'default' | 'compact' | 'none' | number | string
 export interface ViewerTimelineOptions {
   title?: string | null | ((context: import('../../viewer/src/index.js').ViewerTimelineContext) => string | null)
   description?: string | null | ((context: import('../../viewer/src/index.js').ViewerTimelineContext) => string | null)
+  padding?: ViewerTimelinePadding | ((context: import('../../viewer/src/index.js').ViewerTimelineContext) => ViewerTimelinePadding | null | undefined)
 }
 export interface RuntimeDetailsLayoutOptions {
   placement?: 'popover' | 'center' | 'bottom'

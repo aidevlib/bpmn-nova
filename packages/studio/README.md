@@ -4,7 +4,7 @@ BPMN Nova 的 Vanilla JavaScript / TypeScript 完整入口，提供流程设计�
 
 > **English summary:** The complete framework-neutral BPMN Nova package for process design, FlowTree approval trees, viewing, approval traces, themes, properties, and pure SVG export.
 
-> 当前版本为 `0.1.0`。在生产接入前请验证目标 BPMN XML 与引擎扩展。
+> 当前版本为 `1.0.2`。在生产接入前请验证目标 BPMN XML 与引擎扩展。
 
 ![BPMN Nova 流程设计器](https://raw.githubusercontent.com/aidevlib/bpmn-nova/main/assets/bpmn-nova-designer.jpg)
 
@@ -55,11 +55,11 @@ function dispose() {
 
 ## 完整文档与相关链接
 
-- [官网与在线文档](https://bpmn-nova.aidevlib.com) · [在线 Playground](https://bpmn-nova.aidevlib.com/playground/)
-- [Studio 接入、宿主组合和完整示例](https://bpmn-nova.aidevlib.com/guide/studio)
-- [组件参数与事件](https://bpmn-nova.aidevlib.com/components/)、[公开 API](https://bpmn-nova.aidevlib.com/api/)
-- [审批轨迹接入](https://bpmn-nova.aidevlib.com/guide/runtime)、[自定义扩展](https://bpmn-nova.aidevlib.com/customization/)
-- [更新日志](https://bpmn-nova.aidevlib.com/changelog) · [GitHub 仓库](https://github.com/aidevlib/bpmn-nova) · [使用示例](https://github.com/aidevlib/bpmn-nova/tree/main/examples) · [问题反馈](https://github.com/aidevlib/bpmn-nova/issues)
+- [官网与在线文档（English / 中文）](https://bpmn-nova.aidevlib.com/zh/) · [在线 Playground](https://bpmn-nova.aidevlib.com/playground/?locale=zh-CN)
+- [Studio 接入、宿主组合和完整示例](https://bpmn-nova.aidevlib.com/zh/guide/studio)
+- [组件参数与事件](https://bpmn-nova.aidevlib.com/zh/components/)、[公开 API](https://bpmn-nova.aidevlib.com/zh/api/)
+- [审批轨迹接入](https://bpmn-nova.aidevlib.com/zh/guide/runtime)、[自定义扩展](https://bpmn-nova.aidevlib.com/zh/customization/)
+- [更新日志](https://bpmn-nova.aidevlib.com/zh/changelog) · [GitHub 仓库](https://github.com/aidevlib/bpmn-nova) · [使用示例](https://github.com/aidevlib/bpmn-nova/tree/main/examples) · [问题反馈](https://github.com/aidevlib/bpmn-nova/issues)
 
 AI 接入从随包或官网的 `llms.txt` 开始；`llms-full.txt` 提供完整离线上下文（组件参数、公开 API、审批轨迹与定制扩展），两份文件都包含在 npm tarball 中。
 

@@ -17,7 +17,7 @@ BPMN 2.0 process design, structured approval-tree (FlowTree), read-only viewing,
 - **View & Runtime Traces**: read-only BPMN, effective approval paths, mobile timelines, and full BPMN runtime overlays.
 - **Embed and extend**: host layouts, business properties, node content, light/dark themes, i18n (`zh-CN` / `en-US`), and pure SVG export.
 
-The current version is **`0.1.0`**. BPMN Nova handles modeling, visualization, and interaction; the host application owns execution, approval submissions, and permissions. See the [project overview](https://bpmn-nova.aidevlib.com/guide/overview) for capabilities and boundaries.
+The current version is **`1.0.2`**. BPMN Nova handles modeling, visualization, and interaction; the host application owns execution, approval submissions, and permissions. See the [project overview](https://bpmn-nova.aidevlib.com/guide/overview) for capabilities and boundaries.
 
 ## Installation
 
@@ -74,7 +74,7 @@ Call `dispose()` when the page unmounts. React / Vue components manage their own
 - [FlowTree Designer](https://bpmn-nova.aidevlib.com/guide/flow-tree) · [Approval Trace Integration](https://bpmn-nova.aidevlib.com/guide/runtime)
 - [Customization](https://bpmn-nova.aidevlib.com/customization/) · [Properties Panel Extensions](https://bpmn-nova.aidevlib.com/customization/properties-panel)
 - [Live Examples](https://bpmn-nova.aidevlib.com/examples/) · [Repository Examples](examples/) · [Changelog](CHANGELOG.md)
-- [AI Integration Guide](https://bpmn-nova.aidevlib.com/guide/ai): start with [`llms.txt`](llms.txt), then read [`llms-full.txt`](llms-full.txt) for complete context
+- [AI Integration Guide](https://bpmn-nova.aidevlib.com/guide/ai): interactive prompt builder and copy-ready prompts backed by [`llms.txt`](llms.txt) and [`llms-full.txt`](llms-full.txt)
 - [Issues](https://github.com/aidevlib/bpmn-nova/issues)
 
 ## Local builds and tests
